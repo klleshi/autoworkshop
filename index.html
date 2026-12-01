@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Auto Workshop Pro - Il gestionale offline definitivo per la tua autofficina, ora su PC e Tablet.">
+<meta name="description" content="Auto Workshop Pro: il gestionale per l'autofficina su PC e tablet. Preventivi, clienti, lavori e calendario, anche senza connessione.">
 <link rel="canonical" href="https://autoworkshop.klleshi.com/" />
 <title>Auto Workshop Pro</title>
 
@@ -166,6 +166,7 @@
     color: var(--bg);
   }
   .btn small{ display: block; font-weight: 400; font-size: 11.5px; opacity: .8; margin-top: 2px; }
+  .cta-note{ margin: 14px 0 0; font-size: 13px; color: var(--ink-dim); }
 
   /* ---------- screenshot panel ---------- */
 
@@ -212,12 +213,14 @@
 
   .pricing{
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
     gap: 20px;
   }
   .plan{
     border: 1px solid var(--panel-line);
     background: var(--panel);
+    display: flex;
+    flex-direction: column;
   }
   .plan-head{
     padding: 20px 24px;
@@ -229,8 +232,7 @@
   }
   .plan-head h3{ font-size: 1.4rem; }
   .plan.premium .plan-head{ border-bottom-color: var(--accent-dim); }
-  .plan-price{ font-size: 1.1rem; font-weight: 600; }
-  .plan.premium .plan-price{ color: var(--accent); }
+  .plan-price{ font-size: 1.1rem; font-weight: 600; line-height: 1; }
   .plan dl{
     padding: 18px 24px 22px;
     margin: 0;
@@ -243,8 +245,37 @@
   .plan dd{ margin: 0; text-align: right; font-weight: 500; }
   .plan dd.yes{ color: var(--good); }
   .plan dd.no{ color: var(--line); }
-  .plan-cta{ padding: 0 24px 22px; }
+  .plan-cta{ padding: 0 24px 22px; margin-top: auto; }
   .plan-cta .btn{ width: 100%; text-align: center; }
+  /* Sotto il pulsante di Base lo stesso spazio del link di Premium (14px + 21px): i due
+     pulsanti restano alla stessa altezza. Con le schede in colonna non serve. */
+  .plan:not(.premium) .plan-cta{ padding-bottom: calc(22px + 14px + 21px); }
+
+  /* Le tre formule di Premium: caselle affiancate, righe sugli schermi stretti. */
+  .formulas{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .formulas li{
+    padding: 18px clamp(14px, 2vw, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .formulas li + li{ border-left: 1px solid var(--panel-line); }
+  .formulas li:first-child{ padding-left: 24px; }
+  .formula-name{ font-size: 14px; color: var(--ink-dim); }
+  .formula-price{ font-size: 1.5rem; font-weight: 600; line-height: 1.2; color: var(--accent); white-space: nowrap; }
+  .formula-period{ font-size: 13px; color: var(--ink-dim); }
+  .plan-note{ margin: 0; padding: 16px 24px 0; font-size: 13px; color: var(--ink-dim); }
+  .plan-how{ margin: 0 0 16px; font-size: 14px; }
+  .plan-more{ margin: 14px 0 0; line-height: 21px; text-align: center; font-size: 13px; color: var(--ink-dim); }
+  .plan-more a{ text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .plan-more a:hover, .plan-more a:focus-visible{ text-decoration-color: var(--accent); color: var(--accent); }
 
   /* ---------- changelog ---------- */
 
@@ -261,7 +292,6 @@
   }
   .release-head h3{ font-size: 1.2rem; }
   .release-status{ font-size: 12px; color: var(--accent); }
-  .release-status.muted{ color: var(--line); }
   .release-body{ padding: 20px 22px 24px; }
   .release-body p{ color: var(--ink-dim); font-size: 14.5px; max-width: 68ch; }
   .release-group h4{
@@ -289,7 +319,6 @@
     background: var(--line);
   }
   .changelog-list strong{ color: var(--ink); font-weight: 600; }
-  .release.legacy{ opacity: .82; }
 
   /* ---------- support / title block ---------- */
 
@@ -341,15 +370,31 @@
 
   /* ---------- responsive ---------- */
 
+  @media (min-width: 1100px){
+    .plan.premium dl{ grid-template-columns: 1fr auto 1fr auto; column-gap: 24px; }
+  }
   @media (max-width: 760px){
     .value-list{ grid-template-columns: 1fr 1fr; }
-    .pricing{ grid-template-columns: 1fr; }
+    .pricing{ grid-template-columns: minmax(0, 1fr); }
+    .plan:not(.premium) .plan-cta{ padding-bottom: 22px; }
     .titleblock{ grid-template-columns: 1fr; }
     .tb-meta{ border-left: none; padding-left: 0; border-top: 1px solid var(--panel-line); padding-top: 20px; }
   }
   @media (max-width: 560px){
     .topnav{ display: none; }
     .value-list{ grid-template-columns: 1fr; }
+    .formulas{ grid-template-columns: minmax(0, 1fr); }
+    .formulas li, .formulas li:first-child{
+      padding: 12px 24px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 0 6px;
+    }
+    .formulas li + li{ border-left: none; border-top: 1px solid var(--panel-line); }
+    .formula-name{ margin-right: auto; }
+    .formula-price{ font-size: 1.2rem; }
   }
 </style>
 </head>
@@ -369,21 +414,22 @@
   </header>
 
   <section class="hero" id="top">
-    <p class="hero-tag mono">Gestionale per autofficine — desktop e tablet</p>
+    <p class="hero-tag mono">Gestionale per autofficine — Windows, Linux e tablet Android</p>
     <h1>Il gestionale offline per la tua autofficina.</h1>
-    <p class="hero-sub">Preventivi, clienti, fatture e calendario in un'unica app che funziona anche senza connessione. I tuoi dati restano sul tuo dispositivo, non su un server di terzi.</p>
+    <p class="hero-sub">Preventivi, clienti, fatture e calendario in un'unica app che funziona anche senza connessione. L'archivio resta sul tuo dispositivo, non su un server di terzi.</p>
 
     <ul class="value-list">
-      <li><span><strong>Gratis per sempre</strong>fino a 15 preventivi al mese, nessuna scadenza.</span></li>
-      <li><span><strong>Offline e privato</strong>i dati restano sul dispositivo, non nel cloud.</span></li>
-      <li><span><strong>Nessun abbonamento</strong>Premium si paga una volta sola, a vita.</span></li>
+      <li><span><strong>Gratis per sempre</strong>fino a 15 preventivi al mese, senza scadenza.</span></li>
+      <li><span><strong>Offline e privato</strong>l'archivio resta sul dispositivo; con Premium il backup va nel tuo Google Drive.</span></li>
+      <li><span><strong>Premium come preferisci</strong>al mese, all'anno o una volta sola, a vita. Gli abbonamenti hanno 14 giorni di prova gratuita.</span></li>
     </ul>
 
     <div class="cta-group">
       <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=io.github.klleshi.auto_workshop">Scarica per tablet<small>Google Play, 7" o superiore</small></a>
-      <a class="btn" href="scarica-windows.html">Scarica per Windows<small>v1.3.0</small></a>
-      <a class="btn" href="scarica-linux.html">Scarica per Linux<small>v1.3.0</small></a>
+      <a class="btn" href="scarica-windows.html">Scarica per Windows<small>v2.0.0 · Windows 10 o 11</small></a>
+      <a class="btn" href="scarica-linux.html">Scarica per Linux<small>v2.0.0 · Ubuntu, Debian, Mint</small></a>
     </div>
+    <p class="cta-note">Su Linux: Ubuntu 24.04, Debian 13, Linux Mint 22 o più recenti.</p>
   </section>
 
   <div class="screenshot-wrap">
@@ -391,56 +437,46 @@
       <span class="tick tl"></span><span class="tick tr"></span>
       <span class="tick bl"></span><span class="tick br"></span>
       <picture>
-        <source srcset="dashboard.webp" type="image/webp">
-        <img src="dashboard.png" alt="Dashboard di Auto Workshop Pro">
+        <source srcset="dashboard_2.0.0.webp" type="image/webp">
+        <img src="dashboard_2.0.0.png" alt="Dashboard di Auto Workshop Pro">
       </picture>
     </div>
-    <p class="screenshot-caption mono">Dashboard — versione tablet, v1.3.0</p>
+    <p class="screenshot-caption mono">Dashboard — versione 2.0.0</p>
   </div>
 
   <section id="funzionalita">
     <div class="section-head">
-      <h2>Novità della versione 1.3.0</h2>
-      <p>Aggiornamento basato sul feedback diretto delle officine che usano l'app ogni giorno.</p>
+      <h2>Novità della versione 2.0.0</h2>
+      <p>Una grafica tutta nuova, un account per Premium su tutti i tuoi dispositivi e la libertà di scegliere come pagarlo.</p>
     </div>
 
     <div class="changelog">
       <article class="release">
         <div class="release-head">
-          <h3>v1.3.0</h3>
+          <h3>v2.0.0</h3>
           <span class="release-status">Ultimo aggiornamento</span>
         </div>
         <div class="release-body">
           <div class="release-group">
             <h4>Nuove funzionalità</h4>
             <ul class="changelog-list">
-              <li><strong>Modello gratuito a vita.</strong> Niente più scadenza a 30 giorni: la versione base è gratuita per sempre, fino a 15 preventivi al mese. Premium rimuove il limite con un pagamento unico.</li>
-              <li><strong>Calendario appuntamenti.</strong> Prenotazioni clienti e promemoria revisioni integrati direttamente nell'app.</li>
-              <li><strong>Backup automatico su Google Drive (Premium).</strong> Salvataggio ogni 8 ore, storico degli ultimi 5 backup, ripristino rapido in caso di guasto al dispositivo.</li>
-              <li><strong>Notifiche in dashboard.</strong> Avvisi su eventi importanti in officina e su nuovi aggiornamenti disponibili.</li>
+              <li><strong>Accesso con Google.</strong> Un solo account per Premium e per il backup su Google Drive.</li>
+              <li><strong>Premium su più dispositivi.</strong> Lo stesso Premium sul PC e sul tablet, fino a 3 dispositivi. Da «Dispositivi» scolleghi quello che non usi più.</li>
+              <li><strong>Tre formule.</strong> Mensile, annuale o a vita, con 14 giorni di prova gratuita sugli abbonamenti. Se passi a vita, l'abbonamento si disdice da solo.</li>
+              <li><strong>Anche senza rete.</strong> Premium resta attivo fino a 30 giorni senza connessione.</li>
+              <li><strong>Il tour di benvenuto.</strong> Al primo avvio, cinque passi per cominciare subito.</li>
             </ul>
           </div>
           <div class="release-group">
             <h4>Interfaccia</h4>
             <ul class="changelog-list">
-              <li><strong>Layout responsivo.</strong> Form e finestre di inserimento dati si adattano dinamicamente: colonna singola in verticale, più colonne in orizzontale.</li>
-              <li><strong>Toggle IVA.</strong> In fase di consegna auto, un interruttore permette di includere o scorporare l'IVA in base alle preferenze salvate.</li>
+              <li><strong>Grafica tutta nuova.</strong> Ogni schermata è ridisegnata, sul computer e sul tablet. La dashboard mostra subito la giornata in officina: ritardi, consegne e appuntamenti di oggi.</li>
+              <li><strong>Guida e FAQ nell'app</strong>, in Menu › Info e supporto.</li>
+              <li><strong>Il PDF</strong> mostra il totale con e senza IVA.</li>
+              <li><strong>Su Linux</strong> l'app compare nel menu delle applicazioni.</li>
+              <li><strong>Più facile muoversi</strong>: la casa accanto al menu riporta alla dashboard, e il menu è una lista sola.</li>
             </ul>
           </div>
-        </div>
-      </article>
-
-      <article class="release legacy">
-        <div class="release-head">
-          <h3>v1.2.0</h3>
-          <span class="release-status muted">Versione precedente</span>
-        </div>
-        <div class="release-body">
-          <ul class="changelog-list">
-            <li><strong>Gestione permessi per ruolo.</strong> Accessi separati per Amministratore, Segreteria e Meccanico.</li>
-            <li><strong>Modifica fatture storiche.</strong> Possibilità di riaprire vecchie fatture per incassi extra, resi o rimborsi.</li>
-            <li><strong>Stato finanziario a colpo d'occhio.</strong> Etichette visive per saldato, debitore, creditore.</li>
-          </ul>
         </div>
       </article>
     </div>
@@ -449,7 +485,7 @@
   <section id="prezzi">
     <div class="section-head">
       <h2>Prezzi</h2>
-      <p>Nessun canone mensile: la versione Premium si paga una volta sola.</p>
+      <p>Il piano Base è gratis per sempre. Premium toglie il limite dei preventivi e aggiunge il backup su Drive.</p>
     </div>
 
     <div class="pricing">
@@ -472,16 +508,23 @@
       <div class="plan premium">
         <div class="plan-head">
           <h3>Premium</h3>
-          <span class="plan-price">249 € una tantum</span>
         </div>
+        <ul class="formulas">
+          <li><span class="formula-name">Mensile</span> <span class="formula-price">9,90&nbsp;€</span> <span class="formula-period">al mese</span></li>
+          <li><span class="formula-name">Annuale</span> <span class="formula-price">99,00&nbsp;€</span> <span class="formula-period">all'anno</span></li>
+          <li><span class="formula-name">A vita</span> <span class="formula-price">249,00&nbsp;€</span> <span class="formula-period">una volta sola</span></li>
+        </ul>
+        <p class="plan-note">Prezzi IVA inclusa, uguali sul tablet e sul computer. Prova gratuita di 14 giorni sul mensile e sull'annuale, una volta per account.</p>
         <dl>
           <dt>Preventivi al mese</dt><dd class="yes">Illimitati</dd>
-          <dt>Durata</dt><dd class="yes">A vita</dd>
           <dt>Backup automatico su Drive</dt><dd class="yes">Ogni 8 ore</dd>
-          <dt>Aggiornamenti</dt><dd class="yes">Inclusi</dd>
+          <dt>Dispositivi</dt><dd class="yes">Fino a 3</dd>
+          <dt>Aggiornamenti</dt><dd class="yes">Inclusi, anche a vita</dd>
         </dl>
         <div class="plan-cta">
-          <a class="btn btn-primary" id="cta-premium" href="https://auto-workshop-pro.lemonsqueezy.com/checkout/buy/dc58af6b-a28e-4333-bb66-5b6a4c43126a">Passa a Premium</a>
+          <p class="plan-how">Premium si attiva dall'app: Menu › Premium, con il metodo di pagamento del tuo dispositivo.</p>
+          <a class="btn btn-primary" id="cta-app" href="https://play.google.com/store/apps/details?id=io.github.klleshi.auto_workshop">Scarica l'app</a>
+          <p class="plan-more"><a href="prezzi.html">Dettagli su prova, disdetta e rimborsi</a></p>
         </div>
       </div>
     </div>
@@ -490,7 +533,7 @@
   <section class="titleblock" id="supporto">
     <div>
       <h2>Supporto</h2>
-      <p>Problemi con l'installazione, licenza smarrita o una segnalazione da fare? Scrivimi direttamente: rispondo personalmente a ogni messaggio.</p>
+      <p>Problemi con l'installazione, l'account o Premium? Scrivimi: rispondo personalmente a ogni messaggio.</p>
       <a class="support-email mono" href="mailto:klleshi99@gmail.com">klleshi99@gmail.com</a>
     </div>
     <dl class="tb-meta">
@@ -502,6 +545,8 @@
       <dd><a href="rimborsi.html">Politica di rimborso</a></dd>
       <dt>FAQ</dt>
       <dd><a href="faq.html">Domande frequenti</a></dd>
+      <dt>Account</dt>
+      <dd><a href="delete-account.html">Eliminare l'account</a></dd>
     </dl>
   </section>
 
@@ -518,29 +563,17 @@
   var isLinux = /Linux/i.test(ua) && !isAndroid;
 
   var PLAY_STORE = 'https://play.google.com/store/apps/details?id=io.github.klleshi.auto_workshop';
-  var LEMONSQUEEZY = 'https://auto-workshop-pro.lemonsqueezy.com/checkout/buy/dc58af6b-a28e-4333-bb66-5b6a4c43126a';
-  var WIN_ZIP = '/scarica-windows.html';
-  var LINUX_ZIP = '/scarica-linux.html';
+  var WIN_PAGE = '/scarica-windows.html';
+  var LINUX_PAGE = '/scarica-linux.html';
 
-  var freeHref, premiumHref;
+  // Dal sito non si compra: tutti e due i pulsanti portano al download.
+  // Windows, o una piattaforma non riconosciuta, e' il caso predefinito.
+  var downloadHref = isAndroid ? PLAY_STORE : isLinux ? LINUX_PAGE : WIN_PAGE;
 
-  if (isAndroid){
-    freeHref = PLAY_STORE;
-    premiumHref = PLAY_STORE;
-  } else if (isLinux){
-    freeHref = LINUX_ZIP;
-    premiumHref = LEMONSQUEEZY;
-  } else {
-    // Default: Windows o piattaforma non riconosciuta -> Desktop
-    freeHref = WIN_ZIP;
-    premiumHref = LEMONSQUEEZY;
-  }
-
-  var freeBtn = document.getElementById('cta-free');
-  var premiumBtn = document.getElementById('cta-premium');
-
-  if (freeBtn){ freeBtn.href = freeHref; }
-  if (premiumBtn){ premiumBtn.href = premiumHref; }
+  ['cta-free', 'cta-app'].forEach(function(id){
+    var btn = document.getElementById(id);
+    if (btn){ btn.href = downloadHref; }
+  });
 })();
 </script>
 
