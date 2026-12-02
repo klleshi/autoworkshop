@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Domande Frequenti | Auto Workshop Pro</title>
+<title>Domande frequenti | Auto Workshop Pro</title>
+<meta name="description" content="Domande frequenti su Auto Workshop Pro, il gestionale per l'autofficina su PC e tablet: installazione e aggiornamenti, preventivi e lavori, backup, account, Premium e pagamenti.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
@@ -44,6 +45,7 @@
   .tick.tl{ top: -8px; left: -8px; } .tick.tr{ top: -8px; right: -8px; }
   .tick.bl{ bottom: -8px; left: -8px; } .tick.br{ bottom: -8px; right: -8px; }
 
+  /* ---------- barra in alto, come nella home ---------- */
   .topbar{
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     padding: 22px clamp(20px, 4vw, 48px);
@@ -57,8 +59,6 @@
     transition: color .15s ease, border-color .15s ease;
   }
   .topnav a:hover, .topnav a:focus-visible{ color: var(--ink); border-color: var(--accent); }
-  .topnav a.lang{ font-family: "IBM Plex Mono", monospace; font-size: 12.5px; border: 1px solid var(--panel-line); padding: 3px 8px; }
-  .topnav a.lang:hover, .topnav a.lang:focus-visible{ border-color: var(--accent); }
 
   .btn{
     display: inline-block; font-size: 14px; padding: 13px 22px; border: 1px solid var(--line);
@@ -66,8 +66,6 @@
     transition: border-color .15s ease, color .15s ease, background .15s ease;
   }
   .btn:hover, .btn:focus-visible{ border-color: var(--accent); color: var(--accent); }
-  .btn-primary{ border-color: var(--accent); background: var(--accent); color: var(--bg); font-weight: 600; }
-  .btn-primary:hover, .btn-primary:focus-visible{ background: var(--accent-dim); border-color: var(--accent-dim); color: var(--bg); }
 
   footer{
     padding: 22px clamp(20px, 4vw, 48px);
@@ -82,41 +80,94 @@
 
   /* ---------- documento ---------- */
   .doc{ padding: clamp(36px, 6vw, 72px) clamp(20px, 4vw, 48px) clamp(48px, 7vw, 80px); }
-  .doc-inner{ max-width: 72ch; }
-  .doc h1, .doc h2, .doc h3{ font-family: "Big Shoulders Display", "IBM Plex Sans", sans-serif; font-weight: 700; line-height: 1.1; }
-  .doc h1{ font-size: clamp(2rem, 4vw, 2.9rem); margin: 0 0 14px; }
-  .doc h2, .doc h3{ font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin: 38px 0 12px; padding-top: 18px; border-top: 1px solid var(--panel-line); }
-  .doc p, .doc li{ color: var(--ink-dim); font-size: 15.5px; }
-  .doc p{ margin: 0 0 14px; }
-  .doc ul, .doc ol{ margin: 0 0 16px; padding-left: 22px; }
-  .doc li{ margin-bottom: 8px; }
-  .doc li > ul{ margin-top: 8px; }
+  .doc-inner{ max-width: 76ch; }
+  .doc h1, .doc h2{ font-family: "Big Shoulders Display", "IBM Plex Sans", sans-serif; font-weight: 700; line-height: 1.1; }
+  .doc h1{ font-size: clamp(2rem, 4vw, 2.9rem); margin: 0 0 22px; }
+  .doc h2{
+    font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin: 42px 0 14px; padding-top: 18px;
+    border-top: 1px solid var(--panel-line); scroll-margin-top: 16px;
+  }
+  .doc p, .doc li{ color: var(--ink-dim); font-size: 15px; }
+  .doc p{ margin: 0 0 12px; }
+  .doc ul, .doc ol{ margin: 0 0 12px; padding-left: 22px; }
+  .doc li{ margin-bottom: 6px; }
+  .doc li > ul{ margin-top: 6px; }
   .doc strong{ color: var(--ink); font-weight: 600; }
-  .doc em{ font-style: normal; }
-  .doc code{ font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--ink); background: var(--panel); padding: 1px 6px; }
+  .doc code{
+    font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--ink);
+    background: var(--bg); padding: 1px 6px; white-space: nowrap;
+  }
   .doc a:not(.btn){ color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .doc .doc-date{ font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--line); margin-bottom: 30px; }
-  .doc .doc-date strong{ color: var(--line); font-weight: 500; }
-  .doc p.action{ margin: 22px 0 26px; }
 
-  /* ---------- FAQ (Auto Workshop) ---------- */
-  .faq{ display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-  .faq details{ border: 1px solid var(--panel-line); background: var(--panel); }
+  /* ---------- indice dei gruppi ---------- */
+  .toc{ border: 1px solid var(--panel-line); background: var(--panel); }
+  .toc ol{
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toc li{ margin: 0; border-bottom: 1px solid var(--panel-line); }
+  .toc li:nth-child(odd){ border-right: 1px solid var(--panel-line); }
+  .toc li:last-child{ border-bottom: none; }
+  .toc li:nth-last-child(2):nth-child(odd){ border-bottom: none; }
+  /* Con un numero dispari di gruppi l'ultimo prende tutta la riga: niente casella vuota. */
+  .toc li:last-child:nth-child(odd){ grid-column: 1 / -1; border-right: none; }
+  .toc li:nth-last-child(2):nth-child(even){ border-bottom: 1px solid var(--panel-line); }
+  .doc .toc a{
+    display: flex; gap: 12px; align-items: baseline; padding: 12px 18px;
+    color: var(--ink); text-decoration: none; font-size: 15px;
+  }
+  .doc .toc a:hover, .doc .toc a:focus-visible{ color: var(--accent); }
+  .toc-n{ font-size: 12px; color: var(--line); }
+  /* Il gruppo in cui ti trovi: colore d'accento e un filo a sinistra (lo segna lo script). */
+  .doc .toc a[aria-current="true"]{ color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
+
+  /* Finestre larghe: l'indice in una colonna a destra, fermo mentre si scorre; le domande
+     restano larghe 76ch come sotto questa larghezza. */
+  @media (min-width: 1140px){
+    .doc-inner{ max-width: none; }
+    .faq-layout{
+      display: grid; grid-template-columns: minmax(0, 76ch) 210px; column-gap: 36px; align-items: start;
+    }
+    .faq-main{ grid-column: 1; grid-row: 1; }
+    .toc{ grid-column: 2; grid-row: 1; position: sticky; top: 24px; margin-top: 42px; }
+    .toc ol{ grid-template-columns: minmax(0, 1fr); }
+    .toc li, .toc li:nth-child(odd){ border-right: none; }
+    .toc li:nth-last-child(2):nth-child(odd){ border-bottom: 1px solid var(--panel-line); }
+    .doc .toc a{ padding: 10px 14px; gap: 10px; font-size: 14px; }
+  }
+
+  /* ---------- domande ---------- */
+  .faq{ display: flex; flex-direction: column; gap: 10px; }
+  .faq details{ border: 1px solid var(--panel-line); background: var(--panel); scroll-margin-top: 16px; }
   .faq summary{
-    cursor: pointer; list-style: none; padding: 16px 22px; font-weight: 600; font-size: 15px;
-    display: flex; align-items: center; gap: 12px;
+    cursor: pointer; list-style: none; padding: 15px 20px; font-weight: 600; font-size: 15px;
+    display: flex; align-items: center; gap: 10px;
   }
   .faq summary::-webkit-details-marker{ display: none; }
-  .faq summary::after{ content: "+"; margin-left: auto; font-family: "IBM Plex Mono", monospace; color: var(--accent); }
+  .faq summary::after{ content: "+"; margin-left: auto; padding-left: 12px; font-family: "IBM Plex Mono", monospace; color: var(--accent); }
   .faq details[open] summary::after{ content: "−"; }
   .faq details[open] summary{ border-bottom: 1px solid var(--panel-line); }
-  .faq .answer{ padding: 14px 22px 18px; font-size: 15px; color: var(--ink-dim); }
-  .badge{ font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 500; color: var(--accent); border: 1px solid var(--accent-dim); padding: 1px 7px; }
+  .faq .answer{ padding: 14px 20px 6px; }
+  .badge{
+    flex: none; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 500;
+    color: var(--accent); border: 1px solid var(--accent-dim); padding: 1px 7px;
+  }
+
+  /* ---------- chiusura ---------- */
   .doc .cta-end{ margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--panel-line); }
-  .doc .cta-end h2{ border: 0; padding: 0; margin: 0 0 10px; }
+  .doc .cta-end p{ color: var(--ink); font-size: 16px; }
+  .doc .cta-end .support-email{ white-space: nowrap; }
+  .doc .cta-end .btn{ margin-top: 8px; }
 
   @media (max-width: 560px){
-    .topnav a.back{ display: none; }
+    .topnav{ display: none; }
+    .toc ol{ grid-template-columns: minmax(0, 1fr); }
+    .toc li:nth-child(odd){ border-right: none; }
+    .toc li:nth-last-child(2):nth-child(odd){ border-bottom: 1px solid var(--panel-line); }
+    .faq summary{ padding: 14px 16px; }
+    .faq .answer{ padding: 12px 16px 4px; }
+    /* Sugli schermi stretti un comando lungo va a capo, invece di uscire dalla pagina. */
+    .doc code{ white-space: normal; overflow-wrap: anywhere; }
   }
 </style>
 </head>
@@ -129,7 +180,7 @@
   <header class="topbar">
     <a class="wordmark" href="./">Auto Workshop Pro</a>
     <nav class="topnav">
-      <a class="back" href="./">← Torna alla home</a>
+      <a href="./#funzionalita">Novità</a>
       <a href="./#prezzi">Prezzi</a>
       <a href="./#supporto">Supporto</a>
     </nav>
@@ -137,73 +188,317 @@
 
   <main class="doc">
     <div class="doc-inner">
-              <h1>Domande Frequenti (FAQ)</h1>
+      <h1>Domande frequenti</h1>
 
-              <div class="faq">
-      <details>
-        <summary>Cosa fa esattamente Auto Workshop Pro?</summary>
-        <div class="answer">
-          È il gestionale definitivo creato su misura per le autofficine, ora disponibile sia per computer <strong>Desktop</strong> che per <strong>Tablet</strong>. Ti permette di creare preventivi e fatture in pochi secondi, gestire l'anagrafica dei clienti e il loro parco auto, segnare gli appuntamenti sul calendario, tenere traccia dello storico delle riparazioni, monitorare le fatture dei fornitori e avere statistiche chiare sugli utili. Tutto in un'interfaccia pulita, rapida e senza distrazioni.
-        </div>
-      </details>
-      <details>
-        <summary>Posso segnare gli appuntamenti in officina? <span class="badge">NOVITÀ</span></summary>
-        <div class="answer">
-          Certamente! Abbiamo introdotto un <strong>Calendario integrato</strong>. Ora puoi aggiungere gli appuntamenti dei tuoi clienti, pianificare i lavori in ingresso e tenere la tua agenda sempre sotto controllo direttamente dall'app.
-        </div>
-      </details>
-      <details>
-        <summary>Come funzionano le notifiche? <span class="badge">NOVITÀ</span></summary>
-        <div class="answer">
-          La tua Dashboard principale è ora dotata di un centro notifiche intelligente. Ti avviserà tempestivamente per eventi importanti e ti segnalerà subito quando è disponibile un nuovo aggiornamento del software, così sarai sempre al passo con le ultime novità.
-        </div>
-      </details>
-      <details>
-        <summary>L'app è a pagamento o c'è una prova? <span class="badge">AGGIORNATO</span></summary>
-        <div class="answer">
-          Auto Workshop Pro non scade mai! Offriamo una <strong>versione Base (Freemium) gratuita per sempre</strong>, che ti permette di effettuare fino a 15 preventivi al mese ed eseguire backup manuali.<br><br>
-                      Se desideri eliminare il limite mensile e sbloccare funzioni esclusive (come i preventivi illimitati e il Backup Automatico su Google Drive), puoi passare alla <strong>versione Premium con un SINGOLO pagamento a vita</strong>. Nessun abbonamento mensile o costo nascosto!
-        </div>
-      </details>
-      <details>
-        <summary>Come si installa il software? È disponibile per smartphone?</summary>
-        <div class="answer">
-          <p><strong>Su PC (Windows/Linux):</strong> L'installazione è a prova di principiante! Il programma è "Portable": ti basterà scaricare il file, estrarre la cartella ed è subito pronto all'uso, senza database complessi da configurare.</p>
-                      <p><strong>Su Tablet (Android):</strong> Puoi scaricarlo direttamente dal Google Play Store.</p>
-                      <p><em>Nota tecnica:</em> Per garantire la massima leggibilità dell'interfaccia grafica e la comodità d'uso tra i ponti dell'officina, il software è ottimizzato <strong>esclusivamente per Tablet (da 7 pollici in su)</strong> e computer. Non è supportato su smartphone.</p>
-        </div>
-      </details>
-      <details>
-        <summary>Serve una connessione internet per usarlo?</summary>
-        <div class="answer">
-          No! Auto Workshop Pro funziona in locale. Il database risiede sul tuo dispositivo, garantendoti velocità estrema e privacy assoluta sui dati dei clienti. La connessione internet è richiesta unicamente per il <strong>Backup Automatico su Google Drive</strong> (nella versione Premium) e per la verifica periodica della licenza.
-        </div>
-      </details>
-      <details>
-        <summary>Come faccio a non perdere i dati in caso di guasto?</summary>
-        <div class="answer">
+      <div class="faq-layout">
+      <nav class="toc" aria-label="Gruppi di domande">
+        <ol>
+        <li><a href="#primi-passi"><span class="toc-n mono">01</span>Primi passi</a></li>
+        <li><a href="#preventivi-e-lavori"><span class="toc-n mono">02</span>Preventivi e lavori</a></li>
+        <li><a href="#clienti-e-fornitori"><span class="toc-n mono">03</span>Clienti e fornitori</a></li>
+        <li><a href="#dati-e-backup"><span class="toc-n mono">04</span>Dati e backup</a></li>
+        <li><a href="#utenti-e-password"><span class="toc-n mono">05</span>Utenti e password</a></li>
+        <li><a href="#account-e-dispositivi"><span class="toc-n mono">06</span>Account e dispositivi</a></li>
+        <li><a href="#premium-e-pagamenti"><span class="toc-n mono">07</span>Premium e pagamenti</a></li>
+        </ol>
+      </nav>
+
+      <div class="faq-main">
+      <h2 id="primi-passi">Primi passi</h2>
+      <div class="faq">
+        <details id="cosa-fa">
+          <summary><span class="q">Cosa fa Auto Workshop Pro?</span></summary>
+          <div class="answer">
+          <p>È il gestionale per l'autofficina: preventivi e lavori, clienti e le loro auto, catalogo ricambi e lavori frequenti, fornitori e fatture dei fornitori, dipendenti e stipendi, il calendario degli appuntamenti e il bilancio. L'archivio sta sul tuo computer o sul tuo tablet e funziona anche senza connessione.</p>
+          </div>
+        </details>
+        <details id="dispositivi-supportati">
+          <summary><span class="q">Su quali dispositivi funziona? Va anche sullo smartphone?</span></summary>
+          <div class="answer">
+          <p>Sui tablet Android da 7 pollici in su, da Google Play, e sui computer con Windows 10 o 11 o con Linux. Sullo smartphone no: l'app è fatta per lo schermo di un tablet o di un PC. Non c'è una versione per Mac né per iPad.</p>
+          </div>
+        </details>
+        <details id="installare-windows">
+          <summary><span class="q">Come installo l'app su Windows?</span></summary>
+          <div class="answer">
+          <p>Serve Windows 10 o 11, a 64 bit.</p>
+          <ol>
+          <li>Nella home fai clic su <strong>Scarica per Windows</strong>: scarichi un file zip.</li>
+          <li>Fai clic sullo zip con il tasto destro e scegli <strong>Estrai tutto</strong>: con il doppio clic Windows lo apre senza estrarlo. Scegli una cartella, per esempio C:\AutoWorkshop. Non scegliere «Programmi»: lì l'app non può salvare l'archivio.</li>
+          <li>Fai doppio clic su <strong>AutoWorkShop.exe</strong>, dentro la cartella.</li>
+          </ol>
+          <p>L'app non è firmata con un certificato, quindi il browser e Windows possono avvisarti che il file è insolito o sospetto:</p>
           <ul>
-                          <li><strong>Nella versione Base (Gratuita):</strong> Puoi usare la funzione "Esporta Backup" per salvare manualmente i tuoi dati su una chiavetta USB e ripristinarli quando vuoi in totale autonomia.</li>
-                          <li><strong>Nella versione Premium:</strong> L'app effettua automaticamente un <strong>Backup sul tuo Google Drive personale ogni 8 ore. Il sistema è intelligente e conserva sempre in memoria gli ultimi 5 salvataggi</strong>. In caso di guasto del PC o del Tablet, ti basterà installare l'app sul nuovo dispositivo e cliccare su "Ripristina da Google Drive" per riavere tutto indietro istantaneamente!</li>
-                      </ul>
-        </div>
-      </details>
-      <details>
-        <summary>Posso usare la licenza Premium su più dispositivi?</summary>
-        <div class="answer">
-          Le condizioni d'uso variano in base alla piattaforma utilizzata:
-                      <ul>
-                          <li><strong>Versione Desktop (PC):</strong> La licenza è strettamente legata all'hardware ed è valida per una (1) singola postazione PC aziendale.</li>
-                          <li><strong>Versione Tablet (Android):</strong> La licenza è associata al tuo Account Google (Gmail), permettendoti di utilizzarla sui dispositivi touch associati a quell'account, in conformità con le regole del Google Play Store.</li>
-                      </ul>
-        </div>
-      </details>
+          <li><strong>Chrome</strong> blocca il download e scrive «Download sospetto bloccato»: apri l'elenco dei download, fai clic sul file e poi su <strong>Scarica file sospetto</strong>.</li>
+          <li><strong>Edge</strong>: accanto al download bloccato fai clic su <strong>Altre azioni</strong> (<strong>…</strong>), poi su <strong>Mantieni</strong>, <strong>Mostra altro</strong> e <strong>Mantieni comunque</strong>.</li>
+          <li><strong>Windows</strong>, al primo avvio e dopo ogni aggiornamento, può mostrare «Windows ha protetto il tuo PC»: fai clic su <strong>Ulteriori informazioni</strong> e poi su <strong>Esegui comunque</strong>.</li>
+          </ul>
+          <p>Su alcuni PC con Windows 11 installato da poco, il Controllo intelligente delle app può bloccare l'app senza offrire «Esegui comunque». In quel caso <a href="mailto:klleshi99@gmail.com">scrivimi</a>.</p>
+          <p>Tutti i passi sono anche nel file <strong>LEGGIMI.txt</strong>, dentro la cartella.</p>
+          </div>
+        </details>
+        <details id="installare-linux">
+          <summary><span class="q">Come installo l'app su Linux?</span></summary>
+          <div class="answer">
+          <p>Funziona su Ubuntu 24.04, Debian 13, Linux Mint 22 o più recenti (serve glibc 2.38).</p>
+          <ol>
+          <li>Nella home fai clic su <strong>Scarica per Linux</strong> e scompatta lo zip in una cartella a tua scelta, per esempio nella Home o in Documenti.</li>
+          <li>La prima volta fai doppio clic sul file <strong>auto_workshop</strong>, dentro la cartella.</li>
+          <li>Da lì in poi trovi <strong>Auto Workshop Pro</strong> nel menu delle applicazioni: l'app aggiunge la voce da sola.</li>
+          </ol>
+          <p>Se il doppio clic non avvia l'app, apri un terminale nella cartella e scrivi <code>sh installa.sh</code>: ti dice se manca qualcosa e mette l'app nel menu. Se manca libsecret, scrivi <code>sudo apt install libsecret-1-0</code>.</p>
+          <p>Tutti i passi sono anche nel file <strong>LEGGIMI.txt</strong>, dentro la cartella.</p>
+          </div>
+        </details>
+        <details id="aggiornare-app">
+          <summary><span class="q">Come aggiorno l'app su Windows o su Linux?</span></summary>
+          <div class="answer">
+          <p>L'archivio sta nella cartella <strong>data</strong>, dentro la cartella dell'app. L'aggiornamento cambia i file dell'app, anche dentro la cartella <strong>data</strong>, ma il tuo archivio non viene toccato.</p>
+          <p>Su Linux la versione nuova funziona su Ubuntu 24.04, Debian 13, Linux Mint 22 o più recenti. Se la tua distribuzione è più vecchia, non aggiornare: la versione nuova non partirebbe. <a href="mailto:klleshi99@gmail.com">Scrivimi</a>.</p>
+          <ol>
+          <li>Chiudi l'app.</li>
+          <li>Prima di tutto copia tutta la cartella dell'app su una chiavetta USB o in un'altra cartella. Se qualcosa va storto, con quella copia non perdi niente.</li>
+          <li>Scarica lo zip nuovo dalla home e scompattalo in una cartella qualsiasi (su Windows: tasto destro sullo zip › <strong>Estrai tutto</strong>). Apri la cartella che ne esce, seleziona tutto, copia, e incolla nella cartella della tua app.
+          <ul>
+          <li>Windows: quando chiede cosa fare, scegli <strong>Sostituisci i file nella destinazione</strong>.</li>
+          <li>Linux, con File (il gestore dei file di Ubuntu): per una cartella chiede «Unire la cartella …?»: metti la spunta su <strong>Applica questa azione a tutti i file e cartelle</strong> e scegli <strong>Unisci</strong>; per un file chiede «Sostituire il file …?»: di nuovo la spunta, e scegli <strong>Sostituisci</strong>, anche se dice che c'è già un file più nuovo. Non scegliere <strong>Ignora</strong>: l'app non si aggiornerebbe del tutto.</li>
+          <li>Con un altro gestore dei file vale lo stesso: le cartelle si uniscono, i file si sostituiscono. Se propone di sostituire la cartella <strong>data</strong>, non farlo: l'archivio sparirebbe. Se è successo, riprendilo dalla copia del passo 2.</li>
+          </ul>
+          </li>
+          <li>Avvia l'app come sempre. Non cancellare la cartella vecchia: è quella con il tuo archivio.</li>
+          </ol>
+          <p>Quando hai controllato che tutto è a posto, cancella la copia del passo 2: contiene tutto l'archivio.</p>
+          </div>
+        </details>
+        <details id="iniziare">
+          <summary><span class="q">Come inizio a usare l'app?</span></summary>
+          <div class="answer">
+          <p>Inserisci i dati della tua officina e il logo in Impostazioni. Poi tocca <strong>Nuovo preventivo</strong> nella dashboard: cerca la targa o il cliente, aggiungi ricambi e manodopera e salva.</p>
+          </div>
+        </details>
+        <details id="internet">
+          <summary><span class="q">L'app ha bisogno di internet per funzionare?</span></summary>
+          <div class="answer">
+          <p>No. Preventivi, lavori, clienti e tutto il piano gratuito funzionano anche senza internet. La rete serve per accedere con Google la prima volta su un dispositivo, per attivare o ripristinare Premium, per collegare o scollegare un dispositivo e per il backup su Google Drive. Con Premium l'app deve collegarsi almeno una volta ogni 30 giorni e, con un abbonamento, anche nei giorni del rinnovo.</p>
+          </div>
+        </details>
+      </div>
+      <h2 id="preventivi-e-lavori">Preventivi e lavori</h2>
+      <div class="faq">
+        <details id="creare-preventivo">
+          <summary><span class="q">Come creo un preventivo?</span></summary>
+          <div class="answer">
+          <p>Tocca <strong>Nuovo preventivo</strong> e cerca la targa: se l'auto è già registrata si apre subito il preventivo; se cerchi un cliente, scegli una delle sue auto; se il cliente è nuovo, lo crei al momento. Aggiungi ricambi, manodopera o un lavoro frequente, poi tocca <strong>Salva</strong>. Il preventivo resta aperto e puoi continuare a modificarlo.</p>
+          </div>
+        </details>
+        <details id="applicare-iva">
+          <summary><span class="q">Come applico l'IVA?</span></summary>
+          <div class="answer">
+          <p>Ogni preventivo ha l'interruttore <strong>Applica IVA</strong>, spento di partenza, con l'aliquota di Impostazioni. Acceso, l'editor e il PDF mostrano imponibile, IVA e totale. Spento, il totale è senza IVA, e il PDF lo scrive: "Totale (senza IVA)". Il titolo del PDF non dipende dall'IVA: è "Preventivo" finché non tocchi <strong>Consegna auto</strong>, e "Fattura (non fiscale)" dopo.</p>
+          </div>
+        </details>
+        <details id="fattura-elettronica">
+          <summary><span class="q">L'app emette fatture elettroniche?</span></summary>
+          <div class="answer">
+          <p>No. I documenti dell'app, anche con l'IVA, non sono fatture fiscali: sul PDF c'è scritto "Fattura (non fiscale)". La fattura elettronica va emessa con il tuo programma di fatturazione o dal commercialista, usando i dati già pronti nell'app.</p>
+          </div>
+        </details>
+        <details id="consegna-e-incasso">
+          <summary><span class="q">Come consegno l'auto e registro l'incasso?</span></summary>
+          <div class="answer">
+          <p>Apri il lavoro e tocca <strong>Consegna auto</strong>: indichi quanto ha pagato il cliente e il lavoro passa tra i completati. Se il cliente paga a rate, usa <strong>Registra incasso</strong> finché il lavoro risulta saldato. Prima salva le modifiche: con modifiche non salvate, i due pulsanti restano disattivati.</p>
+          </div>
+        </details>
+        <details id="eliminare-lavoro">
+          <summary><span class="q">Come elimino un lavoro?</span></summary>
+          <div class="answer">
+          <p>Apri il preventivo o il lavoro completato: in fondo al riquadro delle righe c'è <strong>Elimina preventivo</strong>, o <strong>Elimina lavoro completato</strong> se l'auto è già stata consegnata. Lo vede solo l'amministratore, su un documento già salvato, e l'app chiede conferma prima di eliminare.</p>
+          </div>
+        </details>
+        <details id="lavori-frequenti">
+          <summary><span class="q">Cosa sono i lavori frequenti?</span></summary>
+          <div class="answer">
+          <p>Sono gruppi di voci già pronti, per esempio un "Tagliando" con olio, filtri e manodopera. Li inserisci in un preventivo con un tocco, invece di aggiungere le voci una per una.</p>
+          </div>
+        </details>
+        <details id="appuntamenti">
+          <summary><span class="q">Come prenoto un appuntamento?</span></summary>
+          <div class="answer">
+          <p>Nel calendario della dashboard tocca il giorno che ti interessa, scrivi l'appuntamento nel campo in basso e tocca il pulsante per aggiungerlo. L'app ti chiede l'ora e se vuoi un promemoria: nessuno, 15 minuti, un'ora o un giorno prima. È una nota libera: non si collega a un cliente, a un'auto o a un lavoro.</p>
+          </div>
+        </details>
+        <details id="notifiche">
+          <summary><span class="q">Come funzionano le notifiche?</span></summary>
+          <div class="answer">
+          <p>Il pulsante <strong>Notifiche</strong>, in alto nella dashboard, raccoglie i promemoria degli appuntamenti: ognuno compare all'ora che hai scelto, e il pallino rosso ti dice che ce n'è uno da leggere. Quando c'è una nuova versione dell'app, in alto compare il pulsante <strong>Aggiorna</strong>; puoi anche controllare tu, da <strong>Info e supporto</strong> con <strong>Verifica aggiornamenti</strong>.</p>
+          </div>
+        </details>
+        <details id="cambiare-aliquota">
+          <summary><span class="q">Se cambio l'aliquota IVA, i vecchi preventivi cambiano?</span></summary>
+          <div class="answer">
+          <p>In parte. Il totale salvato non cambia: le liste, il fatturato e il PDF usano quello. Ma l'app usa sempre l'aliquota di Impostazioni: se riapri un preventivo vecchio con l'IVA lo vedi ricalcolato, e se lo modifichi e salvi resta il totale nuovo. Anche l'IVA incassata del Bilancio si calcola con l'aliquota di oggi, per tutti i mesi.</p>
+          </div>
+        </details>
+      </div>
+      <h2 id="clienti-e-fornitori">Clienti e fornitori</h2>
+      <div class="faq">
+        <details id="pagare-fornitore">
+          <summary><span class="q">Come pago un fornitore?</span></summary>
+          <div class="answer">
+          <p>In <strong>Fatture fornitori</strong> registri ogni fattura ricevuta. Quando la paghi, tocca <strong>Paga</strong> sulla riga: il debito verso quel fornitore si aggiorna.</p>
+          </div>
+        </details>
+        <details id="cancellare-anagrafiche">
+          <summary><span class="q">Come cancello un fornitore, un cliente o un'auto?</span></summary>
+          <div class="answer">
+          <p>Eliminare è riservato all'amministratore, e l'app chiede sempre conferma. Il comando è dentro il riquadro di modifica: in <strong>Clienti</strong> per il cliente, nel parco auto per il veicolo, in <strong>Fornitori</strong> per il fornitore. Chi ha qualcosa collegato non si cancella: un cliente con auto registrate, un'auto con lavori, un fornitore con fatture — prima vanno eliminati quelli.</p>
+          </div>
+        </details>
+      </div>
+      <h2 id="dati-e-backup">Dati e backup</h2>
+      <div class="faq">
+        <details id="non-perdere-dati">
+          <summary><span class="q">Come non perdo i dati se il dispositivo si rompe?</span></summary>
+          <div class="answer">
+          <p>Versione gratuita: da Impostazioni esporti un backup del database su chiavetta USB o in una cartella, e da lì lo ripristini quando vuoi. Premium: l'app salva da sola una copia del database sul tuo Google Drive ogni 8 ore e tiene gli ultimi 5 salvataggi. Se il dispositivo si rompe, installi l'app su quello nuovo, colleghi lo stesso account Google e ripristini il database dal backup.</p>
+          </div>
+        </details>
+      </div>
+      <h2 id="utenti-e-password">Utenti e password</h2>
+      <div class="faq">
+        <details id="piu-utenti">
+          <summary><span class="q">Più persone possono usarla?</span></summary>
+          <div class="answer">
+          <p>Sì. L'amministratore crea un utente per ogni persona, con il suo ruolo. Il meccanico vede preventivi, lavori, clienti, catalogo e fornitori; la segreteria anche dipendenti, stipendi e bilancio; l'amministratore tutto, comprese le impostazioni, gli utenti e le eliminazioni.</p>
+          </div>
+        </details>
+        <details id="password-dimenticata">
+          <summary><span class="q">Ho dimenticato la password</span></summary>
+          <div class="answer">
+          <p>Se sei l'amministratore, nella schermata di accesso tocca <strong>Password dimenticata?</strong> e inserisci il codice di recupero annotato quando hai attivato la richiesta di password: imposti una password nuova e l'app te ne mostra subito un altro da conservare. Se sei un altro utente, chiedi all'amministratore: da <strong>Utenti</strong> apre la tua scheda e usa <strong>Reimposta password</strong>. Senza il codice e senza un amministratore che riesca a entrare, la password non si recupera.</p>
+          </div>
+        </details>
+      </div>
+      <h2 id="account-e-dispositivi">Account e dispositivi</h2>
+      <div class="faq">
+        <details id="accesso-google">
+          <summary><span class="q">Perché devo accedere con Google?</span> <span class="badge">Novità</span></summary>
+          <div class="answer">
+          <p>Premium e il backup su Google Drive sono legati al tuo account Google: così li ritrovi su ogni tablet o PC dove accedi con lo stesso account. Il piano gratuito non ha bisogno di nessun account. I dati della tua officina non passano dai nostri server: restano sul dispositivo e, se lo attivi, nel tuo Google Drive.</p>
+          </div>
+        </details>
+        <details id="premium-altro-dispositivo">
+          <summary><span class="q">Ho già Premium su un altro dispositivo: come lo attivo qui?</span> <span class="badge">Novità</span></summary>
+          <div class="answer">
+          <p>Apri la pagina Premium, tocca <strong>Hai già Premium? Accedi</strong> e scegli lo stesso account Google. Premium arriva in pochi secondi.</p>
+          </div>
+        </details>
+        <details id="quanti-dispositivi">
+          <summary><span class="q">Su quanti dispositivi posso usare Premium?</span></summary>
+          <div class="answer">
+          <p>Su 3 dispositivi collegati nello stesso momento, tablet o PC, allo stesso prezzo. Li vedi nella pagina Premium, in <strong>Dispositivi</strong>. Se sono già 3, scollegane uno con <strong>Scollega</strong>: funziona da qualsiasi dispositivo, anche per uno perso o rotto.</p>
+          </div>
+        </details>
+        <details id="collegare-dispositivo">
+          <summary><span class="q">Perché non riesco a collegare un dispositivo nuovo?</span></summary>
+          <div class="answer">
+          <p>Di solito perché hai già 3 dispositivi collegati: scollegane uno. Può anche essere che tu ne abbia collegati molti di recente: dopo i primi 3, se ne possono collegare al massimo 3 nuovi ogni 30 giorni, e scollegarne uno non libera un collegamento nuovo. In quel caso riprova più avanti.</p>
+          </div>
+        </details>
+        <details id="cambio-dispositivo">
+          <summary><span class="q">Ho cambiato tablet o PC, o ho reinstallato l'app: cosa faccio?</span></summary>
+          <div class="answer">
+          <p>Accedi con lo stesso account Google. Se hai già 3 dispositivi, scollega quello vecchio con <strong>Scollega</strong>. Se hai reinstallato l'app sullo stesso dispositivo, la pagina Premium lo riconosce, lo segna come <strong>installazione precedente</strong> e ti propone <strong>Sostituisci</strong>. I dati dell'officina invece non passano da soli: per portarli usa il backup su Google Drive, o la copia sul dispositivo, da Impostazioni › Backup.</p>
+          </div>
+        </details>
+        <details id="esci-dall-account">
+          <summary><span class="q">Cosa fa «Esci dall'account»?</span></summary>
+          <div class="answer">
+          <p>Su questo dispositivo toglie l'accesso a Google, e con lui Premium e il backup su Drive: l'app torna al piano gratuito. I dati dell'officina restano. Il dispositivo resta nel tuo elenco, quindi rientrando con lo stesso account non ne occupi uno nuovo.</p>
+          </div>
+        </details>
+        <details id="eliminare-account">
+          <summary><span class="q">Come elimino il mio account?</span></summary>
+          <div class="answer">
+          <p>Nella pagina Premium, in <strong>Account</strong>, tocca <strong>Elimina account</strong> e conferma; se l'app te lo chiede, accedi di nuovo con lo stesso account Google. Cancelliamo il tuo account e i tuoi dispositivi dal nostro server; i dati dell'officina restano sul dispositivo e nel tuo Google Drive. Se hai un abbonamento, disdicilo prima: eliminare l'account non lo disdice. Se non hai più l'app, segui la pagina <a href="delete-account.html">Eliminare l'account</a>.</p>
+          </div>
+        </details>
+      </div>
+      <h2 id="premium-e-pagamenti">Premium e pagamenti</h2>
+      <div class="faq">
+        <details id="cosa-cambia-premium">
+          <summary><span class="q">Cosa cambia con Premium?</span></summary>
+          <div class="answer">
+          <p>Preventivi senza limite (il piano gratuito ne ha 15 al mese), il backup automatico su Google Drive ogni 8 ore e lo stesso Premium su 3 dispositivi, tablet o PC. Tutto il resto funziona uguale anche nel piano gratuito. Il conteggio dei 15 riparte ogni mese: la data la vedi nella pagina Premium.</p>
+          </div>
+        </details>
+        <details id="formule">
+          <summary><span class="q">Quali formule ci sono?</span> <span class="badge">Novità</span></summary>
+          <div class="answer">
+          <p>Mensile e Annuale, che si rinnovano da sole, e A vita, che si paga una volta sola. <strong>A vita</strong> comprende tutti gli aggiornamenti, anche quelli delle versioni future. I prezzi, IVA inclusa, sono nella pagina <a href="prezzi.html">Prezzi</a>. Premium si attiva dall'app: Menu › Premium, con il metodo di pagamento del tuo dispositivo.</p>
+          </div>
+        </details>
+        <details id="prova-gratuita">
+          <summary><span class="q">Come funziona la prova gratuita?</span></summary>
+          <div class="answer">
+          <p>Il Mensile e l'Annuale hanno 14 giorni di prova gratuita, una sola volta per account. Il primo pagamento parte alla fine della prova, e la pagina Premium dell'app ti dice la data. I dettagli sono nella pagina <a href="prezzi.html">Prezzi</a>.</p>
+          </div>
+        </details>
+        <details id="disdire">
+          <summary><span class="q">Come disdico l'abbonamento?</span></summary>
+          <div class="answer">
+          <p>Dall'app: Menu › Premium › <strong>Gestisci abbonamento</strong>. Premium resta attivo fino alla fine del periodo già pagato. Come funziona la disdetta è spiegato nella pagina <a href="prezzi.html">Prezzi</a>.</p>
+          </div>
+        </details>
+        <details id="cambiare-formula">
+          <summary><span class="q">Posso cambiare formula?</span></summary>
+          <div class="answer">
+          <p>Sì, dall'app, in Menu › Premium. Dal Mensile, finita la prova, puoi passare all'Annuale con <strong>Passa all'annuale</strong>, dal dispositivo dove hai attivato il Mensile: parte subito, e i giorni del mese già pagati non si perdono. Da un abbonamento puoi passare ad A vita con <strong>Passa a vita</strong>: l'abbonamento si disdice da solo, senza rimborso del periodo già pagato. Dall'Annuale al Mensile non si passa dall'app: disdici l'Annuale e, quando finisce, scegli il Mensile.</p>
+          </div>
+        </details>
+        <details id="pagamento-non-riuscito">
+          <summary><span class="q">Il pagamento non è andato a buon fine: cosa succede?</span></summary>
+          <div class="answer">
+          <p>Il pagamento viene riprovato per qualche giorno, e intanto Premium resta: l'app ti avvisa sulla dashboard e nella pagina Premium. Tocca <strong>Aggiorna il pagamento</strong> e cambia il metodo di pagamento. Se il pagamento non riesce nemmeno dopo i tentativi, Premium si ferma, ma i dati dell'officina restano.</p>
+          </div>
+        </details>
+        <details id="eliminare-account-abbonamento">
+          <summary><span class="q">Eliminare l'account disdice l'abbonamento?</span></summary>
+          <div class="answer">
+          <p>No. L'abbonamento si disdice solo con <strong>Gestisci abbonamento</strong> nella pagina Premium: fallo prima di eliminare l'account. La finestra di <strong>Elimina account</strong> te lo ricorda.</p>
+          </div>
+        </details>
+        <details id="ricevuta">
+          <summary><span class="q">Dove trovo la ricevuta del pagamento?</span></summary>
+          <div class="answer">
+          <p>Dopo ogni pagamento la ricevuta arriva per email, all'indirizzo usato per pagare. Se non la trovi, <a href="mailto:klleshi99@gmail.com">scrivimi</a>.</p>
+          </div>
+        </details>
+        <details id="rimborso">
+          <summary><span class="q">Come chiedo un rimborso?</span></summary>
+          <div class="answer">
+          <p>Entro 14 giorni da ogni pagamento: come chiederlo è spiegato nella <a href="rimborsi.html">Politica di rimborso</a>. Il rimborso toglie Premium, ma non i tuoi dati.</p>
+          </div>
+        </details>
+        <details id="premium-senza-internet">
+          <summary><span class="q">Premium funziona senza internet?</span></summary>
+          <div class="answer">
+          <p>Sì. Premium resta attivo fino a 30 giorni dall'ultima volta che l'app si è collegata; con un abbonamento, al massimo fino a pochi giorni dopo il rinnovo. Negli ultimi giorni l'app ti avvisa. Passati i 30 giorni torni al piano gratuito, senza perdere dati, e Premium torna appena l'app si collega. Il backup su Drive, invece, ha bisogno di internet.</p>
+          </div>
+        </details>
+        <details id="premium-scaduto">
+          <summary><span class="q">Se Premium scade, perdo i miei dati?</span></summary>
+          <div class="answer">
+          <p>No. L'archivio resta tutto sul tuo dispositivo, e puoi aprirlo e modificarlo come prima: l'app torna al piano gratuito, con 15 preventivi nuovi al mese. Si ferma il backup automatico su Google Drive, ma i backup già fatti restano nel tuo Drive, nella cartella «Auto Workshop Pro Backups». Per riprenderne uno, scaricalo e usa <strong>Ripristina da file</strong>, in Impostazioni › Backup: <strong>Esporta backup</strong> e <strong>Ripristina da file</strong> ci sono anche nel piano gratuito.</p>
+          </div>
+        </details>
       </div>
 
       <div class="cta-end">
-                  <h2>Pronto a trasformare la tua officina?</h2>
-                  <p>Il modo migliore per capire se Auto Workshop Pro fa per te è provarlo direttamente al lavoro.</p>
-                  <a href="index.html" class="btn btn-primary">Scarica Subito la Versione Gratuita</a>
+        <p>Non trovi la risposta? Scrivimi: <a class="support-email" href="mailto:klleshi99@gmail.com">klleshi99@gmail.com</a></p>
+        <a class="btn" href="./#top">Scarica l'app gratis</a>
+      </div>
+      </div>
       </div>
     </div>
   </main>
@@ -219,6 +514,40 @@
     <span>Un progetto di <a href="https://klleshi.com/">Kastriot Lleshi</a></span>
   </footer>
 </div>
+
+<script>
+// Un link a una risposta (faq.html#aggiornare-app) apre quella domanda e la mostra.
+(function(){
+  function apri(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS'){
+      el.open = true;
+      el.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', apri);
+  apri();
+
+  // L'indice segna il gruppo in cui ti trovi: l'ultimo titolo salito entro 120 px dal bordo alto,
+  // dove arriva un gruppo scelto dall'indice. Un terzo della finestra saltava i gruppi corti
+  // («Dati e backup», una domanda sola). In fondo alla pagina, l'ultimo gruppo.
+  var titoli = [].slice.call(document.querySelectorAll('.faq-main h2'));
+  var link = [].slice.call(document.querySelectorAll('.toc a'));
+  function segna(){
+    var attuale = titoli[0];
+    titoli.forEach(function(h){ if (h.getBoundingClientRect().top <= 120) attuale = h; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) attuale = titoli[titoli.length - 1];
+    link.forEach(function(a){
+      if (a.getAttribute('href') === '#' + attuale.id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', segna, {passive: true});
+  window.addEventListener('resize', segna);
+  segna();
+})();
+</script>
 
 </body>
 </html>
