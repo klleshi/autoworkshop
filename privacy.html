@@ -138,7 +138,7 @@
   <main class="doc">
     <div class="doc-inner">
       <h1>Informativa sulla Privacy</h1>
-      <p class="doc-date"><em>Ultimo aggiornamento: 6 dicembre 2026</em></p>
+      <p class="doc-date"><em>Ultimo aggiornamento: 7 dicembre 2026</em></p>
 
       <h2>1. Titolare del Trattamento</h2>
       <p>Il titolare del trattamento dei dati è <strong>Kastriot Lleshi</strong>, persona fisica, sviluppatore di Auto Workshop Pro. Per qualsiasi richiesta sulla privacy scrivi a <a href="mailto:klleshi99@gmail.com">klleshi99@gmail.com</a>.</p>
@@ -150,11 +150,11 @@
       <h2>3. Dati dell'Account e della Licenza</h2>
       <p>Per usare Premium e il backup su Google Drive accedi con il tuo account Google; il piano Base funziona anche senza accesso. Con l'accesso trattiamo:</p>
       <ul>
-          <li><strong>Account:</strong> l'indirizzo email e l'identificativo del tuo account Google, ricevuti tramite Firebase Authentication (Google), più un identificativo interno, la sua impronta crittografica e le date di creazione e di ultimo accesso.</li>
+          <li><strong>Account:</strong> l'indirizzo email, il nome, il link alla foto del profilo e l'identificativo del tuo account Google, che arrivano con l'accesso tramite Firebase Authentication (Google); il nome e la foto non li usiamo. In più un identificativo interno, la sua impronta crittografica e le date di creazione e di ultimo accesso.</li>
           <li><strong>Dispositivi collegati:</strong> un identificativo casuale generato dall'app al primo avvio (non il numero di serie del dispositivo), il nome del dispositivo (sul computer il nome del PC, sul tablet marca e modello), il sistema operativo, le date di collegamento e di ultimo accesso e gli orari dei rinnovi della licenza delle ultime 24 ore.</li>
           <li><strong>Acquisti e abbonamenti:</strong> il prodotto, il piano, lo stato (per esempio in prova, attivo, disdetto, rimborsato), le date e gli identificativi assegnati dal negozio (numero d'ordine, numero dell'abbonamento, cliente). Di un acquisto a vita su Google Play conserviamo solo un'impronta anonima del codice d'acquisto; il codice di un abbonamento Google Play è conservato cifrato, perché serve a verificarne lo stato. Registriamo anche se hai già usato la prova gratuita e le eventuali licenze omaggio. Per limitare gli abusi registriamo anche le date dei pagamenti avviati dall'app e dei codici d'acquisto non riconosciuti delle ultime 24 ore.</li>
           <li><strong>Certificato della licenza:</strong> un file firmato, salvato solo sul tuo dispositivo, che fa funzionare Premium anche senza internet.</li>
-          <li><strong>Registri tecnici del server:</strong> l'identificativo interno dell'account, la versione dell'app e l'esito delle richieste; mai l'email né il nome del dispositivo. I registri delle richieste, scritti da Google Cloud, contengono anche l'indirizzo IP e lo user agent (il nome del programma che fa la richiesta).</li>
+          <li><strong>Registri tecnici del server:</strong> l'identificativo interno dell'account, la versione dell'app e l'esito delle richieste; mai l'email né il nome del dispositivo. I registri delle richieste, scritti da Google Cloud, contengono anche l'indirizzo IP e lo user agent (il nome del programma che fa la richiesta). Anche Firebase Authentication registra l'indirizzo IP e lo user agent di ogni accesso, per sicurezza e contro gli abusi, e li tiene per qualche settimana.</li>
       </ul>
       <p><strong>Controllo degli aggiornamenti:</strong> l'app chiede al nostro server se esiste una versione nuova, e solo se il server non risponde la chiede direttamente a GitHub; chi riceve la richiesta vede l'indirizzo IP del dispositivo, come per la visita a qualsiasi sito.</p>
 
@@ -170,7 +170,8 @@
       <h2>5. Finalità e Basi Giuridiche</h2>
       <ul>
           <li><strong>Fornire Premium e il backup:</strong> i dati dell'account, dei dispositivi e degli acquisti e il certificato servono a verificare la licenza e a farla funzionare sui tuoi dispositivi. Base giuridica: esecuzione del contratto (art. 6.1.b del GDPR).</li>
-          <li><strong>Sicurezza e prevenzione delle frodi:</strong> il limite ai nuovi dispositivi, gli orari dei rinnovi, le date dei pagamenti avviati e dei codici non riconosciuti, l'elenco dei pagamenti rimborsati o contestati e i registri tecnici. Base giuridica: legittimo interesse a proteggere il servizio e le licenze (art. 6.1.f).</li>
+          <li><strong>Avvisi sul servizio:</strong> l'indirizzo email serve anche a scriverti quando cambia qualcosa d'importante per la tua licenza, per esempio per avvisarti almeno 6 mesi prima se il servizio delle licenze dovesse chiudere (vedi i <a href="terms.html">Termini di servizio</a>). Non ti mandiamo pubblicità. Base giuridica: esecuzione del contratto (art. 6.1.b).</li>
+          <li><strong>Sicurezza e prevenzione delle frodi:</strong> il limite ai nuovi dispositivi, gli orari dei rinnovi, le date dei pagamenti avviati e dei codici non riconosciuti, l'elenco dei pagamenti rimborsati o contestati e i registri tecnici, che servono anche a trovare e correggere i malfunzionamenti del servizio. Base giuridica: legittimo interesse a proteggere il servizio e le licenze e a farlo funzionare (art. 6.1.f).</li>
           <li><strong>Assistenza e suggerimenti:</strong> le email che ci scrivi e i messaggi del modulo «Invia feedback». Base giuridica: esecuzione del contratto quando riguardano la tua licenza, altrimenti legittimo interesse a risponderti e a migliorare l'app.</li>
           <li><strong>Obblighi di legge:</strong> rispondere alle richieste delle autorità (art. 6.1.c). I documenti fiscali delle vendite li gestiscono e conservano i rivenditori, Paddle e Google, per i loro obblighi di legge.</li>
       </ul>
@@ -191,12 +192,13 @@
 
       <h2>8. Dati di Pagamento</h2>
       <p>L'acquisto di Premium è gestito da Google Play sul tablet e da Paddle.com sui computer. I dati della tua carta e le informazioni di fatturazione li trattano direttamente Google Play e Paddle, secondo le norme sulla privacy e il GDPR: noi non vediamo mai i dati della tua carta. Il rivenditore ci mostra solo i dati dell'ordine che servono per l'assistenza e i rimborsi, cioè numero d'ordine, prodotto, importo, data e paese e, per gli acquisti dai computer, l'email dell'acquirente.</p>
+      <p>Quando acquisti su Google Play, l'app passa a Google, insieme all'acquisto, un'impronta crittografica dell'identificativo del tuo account (non l'email): Google ce la restituisce con i dati dell'acquisto, e serve a collegarlo al tuo account e a prevenire le frodi.</p>
       <p>Paddle.com è il nostro rivenditore (Merchant of Record): tratta i dati di pagamento e di fatturazione come titolare autonomo, secondo la propria <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">informativa sulla privacy</a>.</p>
 
       <h2>9. Conservazione dei Dati</h2>
       <ul>
-          <li><strong>Account, dispositivi e acquisti:</strong> finché l'account esiste. Puoi eliminarlo dall'app (pulsante <strong>Premium</strong> → <strong>Elimina account</strong>) o scrivendoci dall'indirizzo dell'account: in quel caso lo eliminiamo entro 30 giorni dalla richiesta. I passi sono nella pagina <a href="delete-account.html">Eliminare l'account</a>. Dopo l'eliminazione restano un'impronta anonima degli acquisti e degli abbonamenti Google Play (non il codice d'acquisto) e, per quelli fatti dai computer, i numeri dell'ordine e dell'abbonamento, con il prezzo, il piano, lo stato e le date. Servono a ricollegare l'acquisto se crei di nuovo l'account con lo stesso account Google, e a impedire che un acquisto rimborsato venga riutilizzato. Nel nostro database non resta niente che li leghi a te; presso Paddle, però, i numeri dell'ordine e dell'abbonamento restano legati all'email dell'acquisto.</li>
-          <li><strong>Registri tecnici del server e registri delle richieste:</strong> si cancellano da soli entro 30 giorni.</li>
+          <li><strong>Account, dispositivi e acquisti:</strong> finché l'account esiste. Puoi eliminarlo dall'app (pulsante <strong>Premium</strong> → <strong>Elimina account</strong>) o scrivendoci dall'indirizzo dell'account: in quel caso lo eliminiamo entro 30 giorni dalla richiesta. I passi sono nella pagina <a href="delete-account.html">Eliminare l'account</a>. Dal nostro server l'account sparisce subito; Google, che ospita il server e l'accesso con Google, cancella i dati anche dai suoi sistemi di backup entro 180 giorni. Dopo l'eliminazione restano un'impronta anonima degli acquisti e degli abbonamenti Google Play (non il codice d'acquisto) e, per quelli fatti dai computer, i numeri dell'ordine e dell'abbonamento, con il prezzo, il piano, lo stato e le date. Servono a ricollegare l'acquisto se crei di nuovo l'account con lo stesso account Google, e a impedire che un acquisto rimborsato venga riutilizzato. Nel nostro database non resta niente che li leghi a te; presso Paddle, però, i numeri dell'ordine e dell'abbonamento restano legati all'email dell'acquisto.</li>
+          <li><strong>Registri tecnici del server e registri delle richieste:</strong> si cancellano da soli entro 30 giorni. Quelli degli accessi di Firebase Authentication, con l'indirizzo IP, li tiene Google per qualche settimana.</li>
           <li><strong>Email e messaggi di feedback:</strong> per il tempo necessario a rispondere e a gestire la richiesta, poi al massimo 2 anni.</li>
           <li><strong>Dati di pagamento:</strong> li conservano Google Play e Paddle secondo i loro obblighi di legge.</li>
           <li><strong>Backup su Google Drive:</strong> restano nel tuo Drive, gli ultimi 5, finché non li cancelli tu (vedi la sezione 10).</li>
@@ -218,7 +220,7 @@
       <h2>13. Sicurezza dei Dati</h2>
       <p>Proteggiamo i dati con misure adeguate al loro tipo:</p>
       <ul>
-          <li>le comunicazioni tra l'app e il server delle licenze sono cifrate (HTTPS);</li>
+          <li>tutte le comunicazioni dell'app sono cifrate (HTTPS): con il server delle licenze, con l'accesso con Google, con Google Drive e con GitHub;</li>
           <li>i dati della tua officina restano sul tuo dispositivo e non passano dal nostro server;</li>
           <li>i codici d'acquisto sono conservati solo come impronta anonima o cifrati;</li>
           <li>i registri tecnici non contengono email né nomi dei dispositivi;</li>
