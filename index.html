@@ -168,6 +168,11 @@
   }
   .btn small{ display: block; font-weight: 400; font-size: 11.5px; opacity: .8; margin-top: 2px; }
 
+  /* Sotto i pulsanti, la versione portatile di Windows: c'è, ma non è la strada da proporre. */
+  .cta-zip{ margin: 14px 0 0; font-size: 13.5px; color: var(--ink-dim); }
+  .cta-zip a{ text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .cta-zip a:hover, .cta-zip a:focus-visible{ text-decoration-color: var(--accent); color: var(--accent); }
+
   /* ---------- screenshot panel ---------- */
 
   .screenshot-wrap{
@@ -436,10 +441,11 @@
     </ul>
 
     <div class="cta-group">
-      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=io.github.klleshi.auto_workshop">Scarica per tablet<small>Google Play, 7" o superiore</small></a>
-      <a class="btn" href="scarica-windows.html">Scarica per Windows<small>v2.0.0 · Windows 10 o 11</small></a>
-      <a class="btn" href="scarica-linux.html">Scarica per Linux<small>v2.0.0 · Ubuntu, Debian, Mint</small></a>
+      <a class="btn btn-primary" id="scarica-play" href="https://play.google.com/store/apps/details?id=io.github.klleshi.auto_workshop">Scarica da Google Play<small>Tablet Android, 7" o superiore</small></a>
+      <a class="btn" id="scarica-store" href="https://apps.microsoft.com/detail/9MWR27GD22X9">Scarica da Microsoft Store<small>Windows 10 o 11</small></a>
+      <a class="btn" id="scarica-linux" href="scarica-linux.html">Scarica per Linux<small>zip · v2.0.0 · Ubuntu, Debian, Mint</small></a>
     </div>
+    <p class="cta-zip">Su Windows c'è anche la versione portatile, uno zip da scompattare in una cartella: <a href="scarica-windows.html">scarica lo zip</a> (v2.0.0). <a href="faq.html#installare-windows">Quale scegliere?</a></p>
   </section>
 
   <div class="screenshot-wrap">
@@ -499,6 +505,7 @@
               <li><strong>Tre formule.</strong> Mensile, annuale o a vita, con 14 giorni di prova gratuita sugli abbonamenti. Se passi a vita, l'abbonamento si disdice da solo.</li>
               <li><strong>Anche senza rete.</strong> Premium resta attivo fino a 30 giorni senza connessione.</li>
               <li><strong>Il tour di benvenuto.</strong> Al primo avvio, cinque passi per cominciare subito.</li>
+              <li><strong>Nel Microsoft Store.</strong> Su Windows l'app si installa dallo Store e si aggiorna da sola.</li>
             </ul>
           </div>
           <div class="release-group">
@@ -595,19 +602,31 @@
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
   var isLinux = /Linux/i.test(ua) && !isAndroid;
+  var isWindows = /Windows/i.test(ua);
 
   var PLAY_STORE = 'https://play.google.com/store/apps/details?id=io.github.klleshi.auto_workshop';
-  var WIN_PAGE = '/scarica-windows.html';
+  var MICROSOFT_STORE = 'https://apps.microsoft.com/detail/9MWR27GD22X9';
   var LINUX_PAGE = '/scarica-linux.html';
 
   // Dal sito non si compra: tutti e due i pulsanti portano al download.
-  // Windows, o una piattaforma non riconosciuta, e' il caso predefinito.
-  var downloadHref = isAndroid ? PLAY_STORE : isLinux ? LINUX_PAGE : WIN_PAGE;
+  // Windows, o una piattaforma non riconosciuta, e' il caso predefinito: su
+  // Windows lo Store, non lo zip, che su alcuni PC con Windows 11 non parte.
+  var downloadHref = isAndroid ? PLAY_STORE : isLinux ? LINUX_PAGE : MICROSOFT_STORE;
 
   ['cta-free', 'cta-app'].forEach(function(id){
     var btn = document.getElementById(id);
     if (btn){ btn.href = downloadHref; }
   });
+
+  // In cima, il pulsante pieno e' quello del dispositivo di chi visita; se il
+  // dispositivo non si riconosce (o senza script) resta Google Play.
+  var primario = isAndroid ? 'scarica-play' : isLinux ? 'scarica-linux' : isWindows ? 'scarica-store' : null;
+  if (primario){
+    ['scarica-play', 'scarica-store', 'scarica-linux'].forEach(function(id){
+      var btn = document.getElementById(id);
+      if (btn){ btn.classList.toggle('btn-primary', id === primario); }
+    });
+  }
 })();
 </script>
 
