@@ -215,26 +215,27 @@
         <details id="dispositivi-supportati">
           <summary><span class="q">Su quali dispositivi funziona? Va anche sullo smartphone?</span></summary>
           <div class="answer">
-          <p>Sui tablet Android da 7 pollici in su, da Google Play, e sui computer con Windows 10 o 11 o con Linux. Sullo smartphone no: l'app è fatta per lo schermo di un tablet o di un PC. Non c'è una versione per Mac né per iPad.</p>
+          <p>Sui tablet Android da 7 pollici in su, da Google Play, e sui computer: Windows 10 o 11, dal Microsoft Store, e Linux. Sullo smartphone no: l'app è fatta per lo schermo di un tablet o di un PC. Non c'è una versione per Mac né per iPad.</p>
           </div>
         </details>
         <details id="installare-windows">
           <summary><span class="q">Come installo l'app su Windows?</span></summary>
           <div class="answer">
-          <p>Serve Windows 10 o 11, a 64 bit.</p>
+          <p>Serve Windows 10 o 11, a 64 bit. Il modo più semplice è il <strong>Microsoft Store</strong>: nella home fai clic su <strong>Scarica da Microsoft Store</strong> e installa l'app dalla pagina dello Store. La trovi nel menu Start, e lo Store la aggiorna da solo. Windows non mostra avvisi, perché l'app dello Store è firmata da Microsoft.</p>
+          <p>C'è anche la <strong>versione portatile</strong>, uno zip da scompattare in una cartella:</p>
           <ol>
-          <li>Nella home fai clic su <strong>Scarica per Windows</strong>: scarichi un file zip.</li>
+          <li>Nella home, sotto i pulsanti, fai clic su <strong>scarica lo zip</strong>: scarichi un file zip.</li>
           <li>Fai clic sullo zip con il tasto destro e scegli <strong>Estrai tutto</strong>: con il doppio clic Windows lo apre senza estrarlo. Scegli una cartella, per esempio C:\AutoWorkshop. Non scegliere «Programmi»: lì l'app non può salvare l'archivio.</li>
           <li>Fai doppio clic su <strong>AutoWorkShop.exe</strong>, dentro la cartella.</li>
           </ol>
-          <p>L'app non è firmata con un certificato, quindi il browser e Windows possono avvisarti che il file è insolito o sospetto:</p>
+          <p>La versione portatile non è firmata con un certificato, quindi il browser e Windows possono avvisarti che il file è insolito o sospetto:</p>
           <ul>
           <li><strong>Chrome</strong> blocca il download e scrive «Download sospetto bloccato»: apri l'elenco dei download, fai clic sul file e poi su <strong>Scarica file sospetto</strong>.</li>
           <li><strong>Edge</strong>: accanto al download bloccato fai clic su <strong>Altre azioni</strong> (<strong>…</strong>), poi su <strong>Mantieni</strong>, <strong>Mostra altro</strong> e <strong>Mantieni comunque</strong>.</li>
           <li><strong>Windows</strong>, al primo avvio e dopo ogni aggiornamento, può mostrare «Windows ha protetto il tuo PC»: fai clic su <strong>Ulteriori informazioni</strong> e poi su <strong>Esegui comunque</strong>.</li>
           </ul>
-          <p>Su alcuni PC con Windows 11 (con Windows 10 non succede) può comparire «Controllo intelligente delle app ha bloccato un'app che potrebbe non essere sicura», oppure la finestra «AutoWorkShop.exe - Immagine non valida» con il nome di un file <strong>.dll</strong>. Succede perché l'app non ha ancora una firma digitale: su quei PC Windows non la lascia partire, e non c'è un pulsante per avviarla comunque. Presto l'app sarà anche nel Microsoft Store, da dove parte senza blocchi. Intanto <a href="mailto:klleshi99@gmail.com">scrivimi</a>.</p>
-          <p>Tutti i passi sono anche nel file <strong>LEGGIMI.txt</strong>, dentro la cartella.</p>
+          <p>Su alcuni PC con Windows 11 (con Windows 10 non succede) può comparire «Controllo intelligente delle app ha bloccato un'app che potrebbe non essere sicura», oppure la finestra «AutoWorkShop.exe - Immagine non valida» con il nome di un file <strong>.dll</strong>. Succede perché la versione portatile non ha una firma digitale: su quei PC Windows non la lascia partire, e non c'è un pulsante per avviarla comunque. In quel caso installa l'app dal Microsoft Store, che parte senza blocchi; per portarci l'archivio vedi <a href="#passare-allo-store">come si passa dalla versione zip a quella dello Store</a>.</p>
+          <p>Tutti i passi della versione portatile sono anche nel file <strong>LEGGIMI.txt</strong>, dentro la cartella.</p>
           </div>
         </details>
         <details id="installare-linux">
@@ -253,6 +254,7 @@
         <details id="aggiornare-app">
           <summary><span class="q">Come aggiorno l'app su Windows o su Linux?</span></summary>
           <div class="answer">
+          <p>Se l'hai installata dal <strong>Microsoft Store</strong>, la aggiorna lo Store da solo: non devi fare niente. I passi qui sotto sono per le versioni zip, cioè la versione portatile di Windows e quella di Linux.</p>
           <p>L'archivio sta nella cartella <strong>data</strong>, dentro la cartella dell'app. L'aggiornamento cambia i file dell'app, anche dentro la cartella <strong>data</strong>, ma il tuo archivio non viene toccato.</p>
           <p>Su Linux la versione nuova funziona su Ubuntu 24.04, Debian 13, Linux Mint 22 o più recenti. Se la tua distribuzione è più vecchia, non aggiornare: la versione nuova non partirebbe. <a href="mailto:klleshi99@gmail.com">Scrivimi</a>.</p>
           <ol>
@@ -268,6 +270,20 @@
           <li>Avvia l'app come sempre. Non cancellare la cartella vecchia: è quella con il tuo archivio.</li>
           </ol>
           <p>Quando hai controllato che tutto è a posto, cancella la copia del passo 2: contiene tutto l'archivio.</p>
+          </div>
+        </details>
+        <details id="passare-allo-store">
+          <summary><span class="q">Usavo la versione zip: come passo a quella del Microsoft Store?</span></summary>
+          <div class="answer">
+          <ol>
+          <li>Installa l'app dal Microsoft Store, dalla home.</li>
+          <li>Chiudi la versione zip.</li>
+          <li>Apri l'app dello Store. Al primo avvio ti chiede «Hai già un archivio?»: fai clic su <strong>Ripristina da file</strong> e scegli il file <strong>auto_workshop.db</strong> nella cartella <strong>data</strong> della versione zip.</li>
+          <li>L'app si chiude: riaprila e trovi i tuoi dati.</li>
+          </ol>
+          <p>Se hai scelto <strong>Più tardi</strong>, lo stesso comando è in <strong>Impostazioni</strong> › <strong>Backup</strong> › <strong>Ripristina da file</strong>. Funziona anche se Windows non fa più partire la versione zip: il file si legge e basta.</p>
+          <p>Premium è legato al tuo account Google: se nell'app dello Store non è già attivo, accedi con lo stesso account da Menu › Premium. Se ti dice che hai già 3 dispositivi, ti propone di sostituire la versione zip con <strong>Sostituisci</strong>.</p>
+          <p>Da lì in poi usa solo l'app dello Store: quello che scrivi nella versione zip non arriva nell'altra. La cartella della versione zip puoi tenerla come copia, o cancellarla.</p>
           </div>
         </details>
         <details id="iniziare">
@@ -331,6 +347,7 @@
           <summary><span class="q">Come funzionano le notifiche?</span></summary>
           <div class="answer">
           <p>Il pulsante <strong>Notifiche</strong>, in alto nella dashboard, raccoglie i promemoria degli appuntamenti: ognuno compare all'ora che hai scelto, e il pallino rosso ti dice che ce n'è uno da leggere. Quando c'è una nuova versione dell'app, in alto compare il pulsante <strong>Aggiorna</strong>; puoi anche controllare tu, da <strong>Info e supporto</strong> con <strong>Verifica aggiornamenti</strong>.</p>
+          <p>Nella versione del Microsoft Store il pulsante <strong>Aggiorna</strong> non compare: le versioni nuove arrivano dallo Store, e da <strong>Info e supporto</strong> puoi aprirne la pagina con <strong>Apri il Microsoft Store</strong>.</p>
           </div>
         </details>
         <details id="cambiare-aliquota">
@@ -361,6 +378,12 @@
           <summary><span class="q">Come non perdo i dati se il dispositivo si rompe?</span></summary>
           <div class="answer">
           <p>Versione gratuita: da Impostazioni esporti un backup del database su chiavetta USB o in una cartella, e da lì lo ripristini quando vuoi. Premium: l'app salva da sola una copia del database sul tuo Google Drive ogni 8 ore e tiene gli ultimi 5 salvataggi. Se il dispositivo si rompe, installi l'app su quello nuovo, colleghi lo stesso account Google e ripristini il database dal backup.</p>
+          </div>
+        </details>
+        <details id="disinstallare-store">
+          <summary><span class="q">Se disinstallo l'app del Microsoft Store, perdo l'archivio?</span></summary>
+          <div class="answer">
+          <p>Gli aggiornamenti dal Microsoft Store non toccano l'archivio. Se invece disinstalli l'app, Windows cancella anche l'archivio del PC. Prima di disinstallarla fai un backup: con Premium su Google Drive, oppure da <strong>Impostazioni</strong> › <strong>Backup</strong> con <strong>Esporta backup</strong>, su una chiavetta USB o in una cartella. Dopo la reinstallazione lo riporti con <strong>Ripristina da Drive</strong> o <strong>Ripristina da file</strong>.</p>
           </div>
         </details>
       </div>
@@ -532,7 +555,7 @@
 
   // L'indice segna il gruppo in cui ti trovi: l'ultimo titolo salito entro 120 px dal bordo alto,
   // dove arriva un gruppo scelto dall'indice. Un terzo della finestra saltava i gruppi corti
-  // («Dati e backup», una domanda sola). In fondo alla pagina, l'ultimo gruppo.
+  // («Dati e backup», due domande). In fondo alla pagina, l'ultimo gruppo.
   var titoli = [].slice.call(document.querySelectorAll('.faq-main h2'));
   var link = [].slice.call(document.querySelectorAll('.toc a'));
   function segna(){
