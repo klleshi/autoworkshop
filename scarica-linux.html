@@ -5,12 +5,13 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download di Auto Workshop Pro per Linux</title>
-<noscript><meta http-equiv="refresh" content="0; url=https://github.com/klleshi/auto-workshop-releases/releases/latest/download/AutoWorkShop_linux.zip"></noscript>
+<noscript><meta http-equiv="refresh" content="0; url=https://github.com/klleshi/auto-workshop-releases/releases/latest/download/AutoWorkShop_linux.deb"></noscript>
 <script src="statistiche.js" defer></script>
 </head>
 <body style="font-family: system-ui, sans-serif; padding: 2rem;">
-<p>Il download di Auto Workshop Pro per Linux parte da solo.</p>
-<p>Se non parte, <a id="zip" href="https://github.com/klleshi/auto-workshop-releases/releases/latest/download/AutoWorkShop_linux.zip">scaricalo da qui</a>. Poi puoi <a href="./">tornare al sito</a>.</p>
+<p>Il download del pacchetto .deb di Auto Workshop Pro per Linux parte da solo.</p>
+<p>Se non parte, <a id="deb" href="https://github.com/klleshi/auto-workshop-releases/releases/latest/download/AutoWorkShop_linux.deb">scaricalo da qui</a>.</p>
+<p>Per installarlo fai clic sul file con il tasto destro, scegli «Apri con…» e poi il programma che installa i pacchetti (su Ubuntu è App Center). <a href="faq.html#installare-linux">Tutti i passi</a>, o <a href="./">torna al sito</a>.</p>
 <script>
 // Il download parte da solo. Con le statistiche accese parte dopo l'evento, e in ogni caso entro
 // un secondo, anche se statistiche.js o Google non rispondono.
@@ -19,11 +20,11 @@
   function scarica(){
     if (partito) return;
     partito = true;
-    location.replace(document.getElementById('zip').href);
+    location.replace(document.getElementById('deb').href);
   }
   setTimeout(scarica, 1000);
   document.addEventListener('DOMContentLoaded', function(){
-    if (window.statistiche) statistiche.evento('download_linux_zip', scarica);
+    if (window.statistiche) statistiche.evento('download_linux_deb', scarica);
     else scarica();
   });
 })();
