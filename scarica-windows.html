@@ -5,28 +5,10 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download di Auto Workshop Pro per Windows</title>
-<noscript><meta http-equiv="refresh" content="0; url=https://github.com/klleshi/auto-workshop-releases/releases/latest/download/AutoWorkShop_windows.zip"></noscript>
-<script src="statistiche.js" defer></script>
+<meta http-equiv="refresh" content="0; url=https://github.com/klleshi/auto-workshop-releases/releases/latest/download/AutoWorkShop_windows.zip">
 </head>
 <body style="font-family: system-ui, sans-serif; padding: 2rem;">
 <p>Il download di Auto Workshop Pro per Windows parte da solo.</p>
-<p>Se non parte, <a id="zip" href="https://github.com/klleshi/auto-workshop-releases/releases/latest/download/AutoWorkShop_windows.zip">scaricalo da qui</a>. Poi puoi <a href="./">tornare al sito</a>.</p>
-<script>
-// Il download parte da solo. Con le statistiche accese parte dopo l'evento, e in ogni caso entro
-// un secondo, anche se statistiche.js o Google non rispondono.
-(function(){
-  var partito = false;
-  function scarica(){
-    if (partito) return;
-    partito = true;
-    location.replace(document.getElementById('zip').href);
-  }
-  setTimeout(scarica, 1000);
-  document.addEventListener('DOMContentLoaded', function(){
-    if (window.statistiche) statistiche.evento('download_windows_zip', scarica);
-    else scarica();
-  });
-})();
-</script>
+<p>Se non parte, <a href="https://github.com/klleshi/auto-workshop-releases/releases/latest/download/AutoWorkShop_windows.zip">scaricalo da qui</a>. Poi puoi <a href="./">tornare al sito</a>.</p>
 </body>
 </html>

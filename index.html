@@ -9,6 +9,7 @@
 
 <link rel="stylesheet" href="fonts/fonts.css">
 <script src="statistiche.js" defer></script>
+<script src="scelta-cookie.js" defer></script>
 
 <style>
   :root{
@@ -378,6 +379,7 @@
     font-size: 13px;
     color: var(--line);
   }
+  footer nav{ display: flex; flex-wrap: wrap; gap: 8px 18px; }
   footer a{ text-decoration: underline; text-decoration-color: var(--panel-line); text-underline-offset: 3px; }
   footer a:hover, footer a:focus-visible{ text-decoration-color: var(--accent); color: var(--accent); }
 
@@ -595,6 +597,10 @@
 
   <footer>
     <span>&copy; 2026 Auto Workshop Pro</span>
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="privacy.html#cookie" data-scelta-cookie>Rivedi le tue scelte sui cookie</a>
+    </nav>
     <span>Un progetto di <a href="https://klleshi.com/">Kastriot Lleshi</a></span>
   </footer>
 </div>
