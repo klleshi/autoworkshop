@@ -195,14 +195,35 @@
   .screenshot-frame .tick.br{ bottom: -6px; right: -6px; }
   .screenshot-frame img{ display: block; width: 100%; height: auto; }
   a.screenshot-frame{ display: block; }
-  a.screenshot-frame:hover{ border-color: var(--accent); }
+  a.screenshot-frame:hover, .video:hover .screenshot-frame{ border-color: var(--accent); }
+
+  /* L'anteprima del video: un link solo per immagine, pulsante e didascalia. Il video si apre su
+     YouTube: qui non c'è nessun lettore, e la pagina non chiede niente a YouTube. */
+  .video{ display: block; max-width: 760px; margin: 0 auto; text-decoration: none; }
+  .video .screenshot-frame, .video .screenshot-caption{ display: block; }
+  .video .screenshot-caption{
+    font-size: 14px;
+    color: var(--ink-dim);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+  }
+  .video:hover .screenshot-caption, .video:focus-visible .screenshot-caption{ text-decoration-color: var(--accent); color: var(--accent); }
+  /* Rosso e bianco come il pulsante di YouTube, perché si capisca dove porta: i suoi colori non
+     cambiano nemmeno passandoci sopra. */
+  .play{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(56px, 10vw, 84px);
+    transform: translate(-50%, -50%);
+  }
+  .play svg{ display: block; width: 100%; height: auto; }
+  .solo-lettori{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
   .screenshot-pair{ display: flex; gap: 28px; max-width: 760px; margin: 44px auto 0; }
-  .screenshot-pair figure{ margin: 0; min-width: 0; }
+  .screenshot-pair figure{ flex: 1 1 0; margin: 0; min-width: 0; }
   .screenshot-pair .screenshot-frame{ max-width: none; }
-  /* larghezze proporzionate alle immagini (1920/982 e 1105/923), più i 22px di bordo e margine
-     interno della cornice: così le due cornici hanno la stessa altezza a qualsiasi larghezza */
-  .screenshot-pair .pair-editor{ flex: 1.955 1 22px; }
-  .screenshot-pair .pair-pdf{ flex: 1.197 1 22px; }
   .screenshot-caption{
     margin-top: 14px;
     text-align: center;
@@ -449,34 +470,37 @@
   </section>
 
   <div class="screenshot-wrap">
-    <a class="screenshot-frame" href="dashboard_2.0.0.png">
-      <span class="tick tl"></span><span class="tick tr"></span>
-      <span class="tick bl"></span><span class="tick br"></span>
-      <picture>
-        <source srcset="dashboard_2.0.0.webp" type="image/webp">
-        <img src="dashboard_2.0.0.png" width="1920" height="982" alt="Dashboard di Auto Workshop Pro">
-      </picture>
+    <a class="video" href="https://youtu.be/sTkmWdAo2lc" target="_blank" rel="noopener">
+      <span class="screenshot-frame">
+        <span class="tick tl"></span><span class="tick tr"></span>
+        <span class="tick bl"></span><span class="tick br"></span>
+        <picture>
+          <source srcset="anteprima_video_2.0.0.webp" type="image/webp">
+          <img src="anteprima_video_2.0.0.png" width="1208" height="697" alt="La dashboard di Auto Workshop Pro: consegne, appuntamenti e lavori in corso di oggi.">
+        </picture>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#f00"/><path d="M27 14v20l18-10z" fill="#fff"/></svg></span>
+      </span>
+      <span class="screenshot-caption mono">Guarda il video su YouTube (52&nbsp;secondi)<span class="solo-lettori"> Si apre in una nuova scheda.</span></span>
     </a>
-    <p class="screenshot-caption mono">Dashboard — versione 2.0.0</p>
     <div class="screenshot-pair">
-      <figure class="pair-editor">
-        <a class="screenshot-frame" href="editor_preventivo_2.0.0.png">
+      <figure>
+        <a class="screenshot-frame" href="schermata_editor_2.0.0.png">
           <span class="tick tl"></span><span class="tick tr"></span>
           <span class="tick bl"></span><span class="tick br"></span>
           <picture>
-            <source srcset="editor_preventivo_2.0.0.webp" type="image/webp">
-            <img src="editor_preventivo_2.0.0.png" width="1920" height="982" loading="lazy" alt="Editor del preventivo di Auto Workshop Pro">
+            <source srcset="schermata_editor_2.0.0.webp" type="image/webp">
+            <img src="schermata_editor_2.0.0.png" width="1208" height="697" loading="lazy" alt="Editor del preventivo di Auto Workshop Pro">
           </picture>
         </a>
         <figcaption class="screenshot-caption mono">Editor del preventivo</figcaption>
       </figure>
-      <figure class="pair-pdf">
-        <a class="screenshot-frame" href="anteprima_pdf_2.0.0.png">
+      <figure>
+        <a class="screenshot-frame" href="schermata_pdf_2.0.0.png">
           <span class="tick tl"></span><span class="tick tr"></span>
           <span class="tick bl"></span><span class="tick br"></span>
           <picture>
-            <source srcset="anteprima_pdf_2.0.0.webp" type="image/webp">
-            <img src="anteprima_pdf_2.0.0.png" width="1105" height="923" loading="lazy" alt="Anteprima PDF del preventivo">
+            <source srcset="schermata_pdf_2.0.0.webp" type="image/webp">
+            <img src="schermata_pdf_2.0.0.png" width="1208" height="697" loading="lazy" alt="Anteprima PDF del preventivo">
           </picture>
         </a>
         <figcaption class="screenshot-caption mono">Anteprima PDF</figcaption>
