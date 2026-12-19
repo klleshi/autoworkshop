@@ -242,39 +242,29 @@
         <details id="installare-linux">
           <summary><span class="q">Come installo l'app su Linux?</span></summary>
           <div class="answer">
-          <p>Il modo più semplice è il <strong>pacchetto .deb</strong>. Richiede Ubuntu 24.04, Linux Mint 22, Debian 13 o versioni successive: sui sistemi più vecchi non si installa. È provato su Ubuntu 24.04.</p>
+          <p>L'app per Linux è un <strong>pacchetto .deb</strong>. Richiede Ubuntu 24.04, Linux Mint 22, Debian 13 o successivi: sui sistemi più vecchi non si installa. È provato su Ubuntu 24.04.</p>
           <ol>
           <li>Nella home fai clic su <strong>Scarica per Linux</strong>: scarichi il file <strong>AutoWorkShop_linux.deb</strong>, di solito nella cartella <strong>Scaricati</strong>.</li>
-          <li>Fai clic sul file con il tasto destro, scegli <strong>Apri con…</strong> e poi il programma che installa i pacchetti: su Ubuntu è <strong>App Center</strong>, che avvisa che il pacchetto è «Potenzialmente insicuro», come per ogni file .deb scaricato da un sito, e ha il pulsante <strong>Installa</strong>. Il computer chiede la password di un amministratore. Il doppio clic non basta sempre: su Ubuntu, per esempio, apre il file come un archivio, senza installarlo.</li>
+          <li>Fai clic sul file con il tasto destro, scegli <strong>Apri con…</strong> e poi il programma che installa i pacchetti: su Ubuntu è <strong>App Center</strong>. Premi <strong>Installa</strong> e scrivi la password di un amministratore. App Center avvisa che il pacchetto è «Potenzialmente insicuro», come per ogni file .deb scaricato da un sito. Il doppio clic non basta sempre: su Ubuntu, per esempio, apre il file come un archivio, senza installarlo.</li>
           <li>Apri <strong>Auto Workshop Pro</strong> dal menu delle applicazioni: App Center non ha un pulsante per aprirla. Per tenerla nella barra: tasto destro sull'icona e <strong>Aggiungi ai preferiti</strong>.</li>
           </ol>
           <p>Da un terminale, nella cartella del file: <code>sudo apt install ./AutoWorkShop_linux.deb</code>.</p>
           <p>Il pacchetto installa da solo quello che serve all'app. L'archivio sta in una cartella della tua Home: il percorso esatto è in fondo a <strong>Impostazioni</strong> › <strong>Backup</strong>. Se usavi la versione zip, vedi <a href="#passare-al-deb">come si passa dalla versione zip al pacchetto</a>.</p>
-          <p>C'è anche la <strong>versione portatile</strong>, uno zip da scompattare in una cartella. Funziona anche su altre distribuzioni altrettanto recenti (serve glibc 2.38).</p>
-          <ol>
-          <li>Nella home, sotto i pulsanti, fai clic su <strong>scarica lo zip per Linux</strong> e scompatta lo zip in una cartella a tua scelta, per esempio nella Home o in Documenti.</li>
-          <li>La prima volta fai doppio clic sul file <strong>auto_workshop</strong>, dentro la cartella.</li>
-          <li>Da lì in poi trovi <strong>Auto Workshop Pro</strong> nel menu delle applicazioni: l'app aggiunge la voce da sola.</li>
-          </ol>
-          <p>Se il doppio clic non avvia l'app, apri un terminale nella cartella e scrivi <code>sh installa.sh</code>: ti dice se manca qualcosa e mette l'app nel menu. Se manca libsecret, scrivi <code>sudo apt install libsecret-1-0</code>.</p>
-          <p>Tutti i passi della versione portatile sono anche nel file <strong>LEGGIMI.txt</strong>, dentro la cartella.</p>
           </div>
         </details>
         <details id="aggiornare-app">
           <summary><span class="q">Come aggiorno l'app su Windows o su Linux?</span></summary>
           <div class="answer">
           <p>Se l'hai installata dal <strong>Microsoft Store</strong>, la aggiorna lo Store da solo: non devi fare niente.</p>
-          <p>Con il <strong>pacchetto .deb</strong> di Linux, quando c'è una versione nuova l'app mostra <strong>Aggiorna</strong> in alto. <strong>Scarica ora</strong> scarica il file AutoWorkShop_linux.deb nuovo. Chiudi l'app e installalo come la prima volta (tasto destro sul file › <strong>Apri con…</strong> › il programma che installa i pacchetti; su Ubuntu App Center dice <strong>Installa</strong> anche per un aggiornamento), poi riapri l'app dal menu. L'archivio non viene toccato.</p>
-          <p>I passi qui sotto sono per le versioni zip, cioè la versione portatile di Windows e quella di Linux. Su Linux puoi anche <a href="#passare-al-deb">passare al pacchetto .deb</a>, che si aggiorna senza copiare cartelle.</p>
+          <p>Con il <strong>pacchetto .deb</strong> di Linux, quando c'è una versione nuova l'app mostra <strong>Aggiorna</strong> in alto. <strong>Scarica ora</strong> scarica il file AutoWorkShop_linux.deb nuovo. Chiudi l'app e installalo come la prima volta: fai clic sul file con il tasto destro, scegli <strong>Apri con…</strong> e poi il programma che installa i pacchetti: su Ubuntu è <strong>App Center</strong>. Premi <strong>Installa</strong>, anche se è un aggiornamento, e scrivi la password di un amministratore. Poi riapri l'app dal menu. L'archivio non viene toccato.</p>
+          <p>I passi qui sotto sono per la versione zip di Windows. Se su Linux usi ancora la versione zip, <a href="#passare-al-deb">passa al pacchetto .deb</a>: si aggiorna senza copiare cartelle.</p>
           <p>L'archivio sta nella cartella <strong>data</strong>, dentro la cartella dell'app. L'aggiornamento cambia i file dell'app, anche dentro la cartella <strong>data</strong>, ma il tuo archivio non viene toccato.</p>
-          <p>Su Linux la versione nuova funziona su Ubuntu 24.04, Debian 13, Linux Mint 22 o più recenti. Se la tua distribuzione è più vecchia, non aggiornare: la versione nuova non partirebbe. <a href="mailto:klleshi99@gmail.com">Scrivimi</a>.</p>
           <ol>
           <li>Chiudi l'app.</li>
           <li>Prima di tutto copia tutta la cartella dell'app su una chiavetta USB o in un'altra cartella. Se qualcosa va storto, con quella copia non perdi niente.</li>
-          <li>Scarica lo zip nuovo dalla home e scompattalo in una cartella qualsiasi (su Windows: tasto destro sullo zip › <strong>Estrai tutto</strong>). Apri la cartella che ne esce, seleziona tutto, copia, e incolla nella cartella della tua app.
+          <li>Scarica lo zip nuovo dalla home e scompattalo in una cartella qualsiasi (tasto destro sullo zip › <strong>Estrai tutto</strong>). Apri la cartella che ne esce, seleziona tutto, copia, e incolla nella cartella della tua app.
           <ul>
-          <li>Windows: quando chiede cosa fare, scegli <strong>Sostituisci i file nella destinazione</strong>.</li>
-          <li>Linux, con File (il gestore dei file di Ubuntu): per una cartella chiede «Unire la cartella …?»: metti la spunta su <strong>Applica questa azione a tutti i file e cartelle</strong> e scegli <strong>Unisci</strong>; per un file chiede «Sostituire il file …?»: di nuovo la spunta, e scegli <strong>Sostituisci</strong>, anche se dice che c'è già un file più nuovo. Non scegliere <strong>Ignora</strong>: l'app non si aggiornerebbe del tutto.</li>
+          <li>Quando Windows chiede cosa fare, scegli <strong>Sostituisci i file nella destinazione</strong>.</li>
           <li>Con un altro gestore dei file vale lo stesso: le cartelle si uniscono, i file si sostituiscono. Se propone di sostituire la cartella <strong>data</strong>, non farlo: l'archivio sparirebbe. Se è successo, riprendilo dalla copia del passo 2.</li>
           </ul>
           </li>
@@ -415,9 +405,9 @@
         <details id="disinstallare-linux">
           <summary><span class="q">Se disinstallo l'app su Linux, perdo l'archivio?</span></summary>
           <div class="answer">
-          <p>Con il <strong>pacchetto .deb</strong> no. Si disinstalla da un terminale, con <code>sudo apt remove auto-workshop-pro</code>: App Center non ha un pulsante per toglierla. La disinstallazione, come gli aggiornamenti, non tocca l'archivio. L'archivio resta in una cartella della tua Home, e reinstallando l'app lo ritrovi. Il percorso esatto è in fondo a <strong>Impostazioni</strong> › <strong>Backup</strong>. Per cancellare l'archivio, cancella quella cartella: è nascosta, quindi in <strong>File</strong> premi Ctrl+L e incolla il percorso.</p>
-          <p>Con la <strong>versione portatile</strong> l'archivio sta nella cartella <strong>data</strong>, dentro la cartella dell'app: se cancelli la cartella, lo perdi. <code>sh disinstalla.sh</code>, nella cartella, toglie solo la voce dal menu.</p>
-          <p>In tutti e due i casi, prima fai un backup: con Premium su Google Drive, oppure da <strong>Impostazioni</strong> › <strong>Backup</strong> con <strong>Esporta backup</strong>.</p>
+          <p>No. Si disinstalla da un terminale, con <code>sudo apt remove auto-workshop-pro</code>: App Center non ha un pulsante per toglierla. La disinstallazione, come gli aggiornamenti, non tocca l'archivio. L'archivio resta in una cartella della tua Home, e reinstallando l'app lo ritrovi. Il percorso esatto è in fondo a <strong>Impostazioni</strong> › <strong>Backup</strong>. Per cancellare l'archivio, cancella quella cartella: è nascosta, quindi in <strong>File</strong> premi Ctrl+L e incolla il percorso.</p>
+          <p>Se usi ancora la versione zip, il suo archivio sta nella cartella <strong>data</strong>, dentro la cartella dell'app: cancellando la cartella lo perdi. Per tenerlo, prima <a href="#passare-al-deb">passa al pacchetto .deb</a>.</p>
+          <p>Prima di disinstallare fai un backup: con Premium su Google Drive, oppure da <strong>Impostazioni</strong> › <strong>Backup</strong> con <strong>Esporta backup</strong>.</p>
           </div>
         </details>
       </div>
