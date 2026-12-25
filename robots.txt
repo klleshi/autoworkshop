@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://autoworkshop.klleshi.com/sitemap.xml
